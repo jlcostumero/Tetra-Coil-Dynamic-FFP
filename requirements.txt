@@ -1,0 +1,8 @@
+# Exact Python dependencies used to reproduce all simulations, figures, and QA audits
+# Tested on Python 3.12 (Linux)
+numpy==2.5.5
+scipy==1.18.1
+magpylib==6.3.0
+matplotlib==3.11.2
+PyYAML==6.0.4
+Pillow==13.0.0

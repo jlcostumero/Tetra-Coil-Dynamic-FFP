@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software/paper, please cite it as below."
+title: "Dynamic 3D Amplitude and Phase Control for Far-Field Self-Shielded Field-Free Points and Rotating Fields in a Stella Octangula Coil Array"
+type: article
+abstract: "Dynamic 3D control of an eight-coil Stella Octangula array (V2-A, coaxial ±Z, quadrupole-centered): steerable field-free points at r₀=15 mm, exact circularly polarized rotating fields (AR=1.000000), octupolar far-field decay r⁻⁵·⁰⁰, Pareto frontiers under independent amplitude/phase control, and Monte Carlo robustness (current control vs open voltage vs phase jitter) at equal dissipated power 0.6697 W, 100 kHz."
+authors:
+  - family-names: Costumero Burgos
+    given-names: José Luis
+    orcid: "https://orcid.org/0009-0009-6913-6954"
+repository-code: "https://github.com/jlcostumero/Tetra-Coil-Dynamic-FFP"
+license: CC-BY-4.0
+date-released: "2026-12-21"
+version: "1.0.0"
+keywords:
+  - field-free point steering
+  - rotating magnetic fields
+  - self-shielding
+  - Stella Octangula
+  - Monte Carlo robustness
+  - Pareto frontier
+references:
+  - type: article
+    title: "Effect of Winding Geometry on Far-Field Self-Shielding in a Stella Octangula Coil Array"
+    date: "2026"
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.25338225"
+  - type: article
+    title: "Self-Shielded Stella Octangula Coil Array: Far-Field Suppression with an Open Working Cavity"
+    date: "2026"
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.25249330"

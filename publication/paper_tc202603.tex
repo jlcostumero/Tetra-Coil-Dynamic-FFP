@@ -1,0 +1,342 @@
+% ============================================================================
+% TC-2026-03 — Working Paper Series (Tetra-Coil-Research)
+% Dynamic 3D Amplitude and Phase Control for Far-Field Self-Shielded
+% Field-Free Points and Rotating Fields in a Stella Octangula Coil Array
+% Compilation: Tectonic 0.17.0 (XeTeX)
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\sisetup{output-decimal-marker={.}}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Dynamic 3D Amplitude and Phase Control for Far-Field Self-Shielded Field-Free Points and Rotating Fields in a Stella Octangula Coil Array}]{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+
+% SSOT: algorithmically generated macros from publication/summary_metrics.json
+\input{metrics_macros.tex}
+
+% --- HEADERS & FOOTERS (Homogeneous series identity) ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Applied Electromagnetics \& Multi-Coil Architectures}}
+\fancyhead[R]{\small \textbf{TC-2026-03} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ Dynamic 3D Self-Shielded FFP \& Rotating Fields}}
+\fancyfoot[R]{\small Page \thepage}
+
+% Anti-orphan / anti-widow & typography
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.0pt}
+\emergencystretch 5em
+\hfuzz 15pt
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ COMPUTATIONAL ELECTROMAGNETICS \& COIL ARCHITECTURES} $\cdot$ \textbf{TC-2026-03}} \\
+{\footnotesize Date: \today{} $\cdot$ Preprint v1.0 (Computational Study, TRL 2--3; No Experimental Validation) $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{1.0em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Dynamic 3D Amplitude and Phase Control for Far-Field Self-Shielded Field-Free Points and Rotating Fields in a Stella Octangula Coil Array}}\\[0.7em]
+{\normalsize \textbf{José Luis Costumero Burgos}\footnote{Independent Applied Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. All geometry definitions, electromagnetic solvers, independent zero-shared-code verification scripts, and SHA-256 manifests are archived in the accompanying reproducible repository.}}\\[0.3em]
+{\small \textit{Independent Applied Electromagnetics Research $\cdot$ Madrid, Spain}}\\[0.3em]
+{\small \today}
+\end{center}
+\vspace{0.8em}
+
+% --- STRUCTURED ABSTRACT ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+Static far-field self-shielding in eight-coil Stella Octangula arrays was previously established for a fixed dark mode centered at the origin, with quadrupole-centered coaxial circular solenoids (\texttt{V2-A}) outperforming pyramidal windings and radial solenoids (\texttt{V2-B}) in useful-to-leakage efficiency. Here, we investigate whether dynamic 3D steering of an isolated Field-Free Point (FFP) and synthesis of arbitrary 3D rotating magnetic fields can be achieved without sacrificing far-field self-shielding. Analytically, we prove two structural results: (i) in any centrally symmetric radial array (\texttt{V2-B}, \texttt{AH-6}, \texttt{AH-2}, or air-core OctoMag), the central field is strictly collinear with the net magnetic dipole moment ($\mathbf{B}(\mathbf{0}) = \alpha_0 \mathbf{m}$), locking both FFP displacement and central rotation out of the zero-dipole manifold; (ii) in \texttt{V2-A}, off-axis coaxial placement breaks this collinearity and yields an exact 4-dimensional dipole- and quadrupole-free subspace ($\mathbf{m}=\mathbf{0}$, $\mathbf{Q}=\mathbf{0}$, octupolar $r^{-5}$ decay) containing full-rank 3D central field synthesis plus the native hexadecapolar FFP gradient. Using preregistered falsifiable criteria (\texttt{T-000} v1.1.0), exact closed-loop Biot--Savart modeling with coaxial returns ($\nabla\cdot\mathbf{J}=0$), Pareto optimization at equal copper dissipation ($P = 0.6697\text{ W}$), engineering power scaling (\texttt{E1}--\texttt{E3}), and 1000-trial Monte Carlo simulations, \texttt{V2-A} steers a unique non-degenerate FFP ($\sigma_{\min}(\mathbf{G}) \ge 50\%$) to $\ValFfpRffpZ\text{ mm}$ along $Z$, $X$, and $[1,1,1]$ ($\ValFfpRffpY\text{ mm}$ along $Y$) with $r^{-5.04}$ decay and $+33.04\text{ dB}$ ($+13.04\text{ dB}$) lower $5R$ leakage than displaced \texttt{AH-6} (\texttt{V2-B}). In quadrature phase mode, \texttt{V2-A} synthesizes circularly polarized rotating fields ($\mathrm{AR}=1.000000$, $r^{-5.00}$) in $XY$, $XZ$, and $YZ$ planes with $\ValRotEffXY\text{ dB}$ ($XY$) and $\ValRotEffXZ\text{ dB}$ ($XZ, YZ$) useful-to-leakage ratio ($+18.9$ to $+27.7\text{ dB}$ above \texttt{XYZ}, \texttt{V2-B}, and \texttt{AH-6}, scaling at $+40\text{ dB/decade}$ from $2R$ to $10R$). Under closed-loop current control (\texttt{Ctrl-I}, $\pm 1\%$), $p_{05}$ shielding against displaced \texttt{AH-6} is $+33.00\text{ dB}$ in DC ($B_{5R,p95} = 2.389\text{ nT}$) and $+31.40\text{ dB}$ in $100\text{ kHz}$ AC at $\sigma_\phi = 1.0^\circ$ ($2.876\text{ nT}$, FFP error $< 0.4\text{ mm}$, rotating $|\mathrm{AR}_{p95}-1| = 0.0105$), whereas open-loop voltage drive (\texttt{Open-V}) collapses ($\Delta\phi_{\mathrm{med}} = \ValMcOpenVDphi^\circ$). Because two preregistered sub-criteria fall narrowly below strict full-GO thresholds ($+13.04\text{ dB}$ vs.\ \texttt{V2-B} and $\ValFfpRffpY\text{ mm}$ along $Y$), the study records an honest partial-GO verdict and quantifies realistic air-core power limits: at equal $0.5\text{ mT}$ rotating field, \texttt{V2-A} requires $9.75\text{ W}$ DC with $70.4\text{ nT}$ leakage at $5R$ (vs.\ $621.5\text{ nT}$ for \texttt{XYZ}, $+18.9\text{ dB}$), whereas $1\text{ T/m}$ preclinical MPI gradients remain thermally prohibitive without Litz wire or ferrite cores.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Self-shielded coil array; Stella Octangula; Field-Free Point (FFP); 3D rotating magnetic fields; multipolar cancellation; Pareto optimization; current control.
+\end{minipage}
+\end{center}
+\vspace{0.7em}
+\hrule height 0.6pt
+\vspace{0.9em}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Generating controllable 3D magnetic field zeros---Field-Free Points (FFPs)---and arbitrary 3D rotating magnetic fields inside an open working volume is central to Magnetic Particle Imaging (MPI)~\cite{gleich2005mpi,weizenecker2007mpi,weizenecker2009mpi,goodwill2011mpi,knopp2012mpi_book,erbe2014mpi}, wireless magnetic micromanipulation~\cite{kummer2010octomag}, and precision low-EMI sensor calibration. Classical architectures achieve these functions through orthogonal Helmholtz cages (\texttt{XYZ}) for uniform or rotating fields, dedicated rotating-field coil generators~\cite{patent_CN103440954A}, uniaxial or triaxial anti-Helmholtz pairs (\texttt{AH-2}, \texttt{AH-6}) for static or steered FFPs and Field-Free Lines (FFLs)~\cite{knopp2010fflgen,knopp2012ffp,weber2013mpi,patent_US20180231629A1,patent_US12174277B2}, and radial eight-coil arrays such as OctoMag~\cite{kummer2010octomag} for multi-DOF actuation. However, conventional designs radiate strong dipolar ($r^{-3}$) or quadrupolar ($r^{-4}$) far fields whenever a central field is synthesized or an FFP is steered away from the geometric center~\cite{bringout2015mpi,goodwill2015mpi,top2020mpi}, creating electromagnetic interference (EMI) in compact laboratory environments and requiring bulky passive enclosures or double-layer active shielding cages.
+
+In two preceding studies of this series, we introduced an eight-coil Stella Octangula architecture with an open central octahedral cavity ($R_{\mathrm{cav}} = 35\text{ mm}$)~\cite{tc2026_01_parent} and conducted a shape-ablation study comparing pyramidal windings (\texttt{V0-A}) against compact circular solenoids (\texttt{V2-A}, coaxial $\pm Z$, and \texttt{V2-B}, radial)~\cite{tc2026_02_parent}. That ablation established an exact quadrupolar centering law ($z_{\mathrm{pol}} + 3 z_{\mathrm{eq}} = 0$) under which \texttt{V2-A} cancels dipole, quadrupole, and octupole moments simultaneously in its static dark mode, achieving hexadecapolar $r^{-6.00}$ far-field decay, $0.980\text{ nT}$ leakage at $5R$ ($+41.99\text{ dB}$ vs.\ \texttt{AH-6} at $P = 0.6697\text{ W}$), $19.50\text{ mm}$ inter-coil clearance, and $94.31\text{ dB}$ cavity-to-leakage efficiency ($B_{\mathrm{cav}}/B_{5R}$), leading to a formal program pivot from pyramidal to circular solenoids~\cite{tc2026_02_parent}.
+
+Yet both \texttt{TC-2026-01} and \texttt{TC-2026-02} examined only a \emph{static} dark mode with equal current amplitudes and a fixed central null. Leaving open whether dynamic 3D control destroys the self-shielding advantage motivates the single preregistered research question of the present study (\texttt{TC-2026-03}): \emph{In the quadrupole-centered coaxial array \texttt{V2-A}, what 3D FFP steering volume and 3D rotating-field synthesis can be achieved via independent amplitude and phase control while strictly enforcing $\mathbf{m}=\mathbf{0}$ (and $\mathbf{Q}=\mathbf{0}$), how does its Pareto frontier and engineering power budget compare against radial (\texttt{V2-B}) and classical (\texttt{XYZ}, \texttt{AH-2}, \texttt{AH-6}) baselines, and what current/phase tolerances are required in closed-loop current control (\texttt{Ctrl-I})?}
+
+To prevent post-hoc rationalization, all hypotheses (\texttt{H1}--\texttt{H4}), spectral regimes, topological closure assertions, and Go/No-Go thresholds were frozen prior to simulation in protocol \texttt{T-000} v1.1.0 (Git tag \texttt{t000-tc2026-03-preregistered}). Throughout this paper, we distinguish explicitly between \textbf{[Analytical]} results (proved algebraically from symmetry and linearity) and \textbf{[Simulated]} results (computed numerically in air at TRL 2--3 without experimental bench validation).
+
+% ============================================================================
+\section{Geometry, Spectral Plan, and Exact Degrees-of-Freedom Analysis}
+\label{sec:theory}
+
+\subsection{Parametric Geometry Model and Topological Closure}
+All coil coordinates are generated deterministically from the shared parametric geometry model (\texttt{core/\allowbreak circular\_coils.py} and \texttt{core/\allowbreak geometry\_core.py}) inherited without modification from \texttt{TC-2026-02}~\cite{tc2026_02_parent}. Six topologies are evaluated at the reference array scale $R = 0.100\text{ m}$ ($5R = 0.50\text{ m}$, $10R = 1.00\text{ m}$) and protected cavity radius $R_{\mathrm{cav}} = 35.0\text{ mm}$ ($3.0\text{ mm}$ conductor exclusion):
+\begin{itemize}[noitemsep,topsep=3pt]
+    \item \textbf{\texttt{V2-A} (primary):} 8 coaxial cylindrical solenoids ($r = 18.5\text{ mm}$, $N = 18$ turns, pitch $2.15\text{ mm}$, wire radius $r_w = 0.95\text{ mm}$, copper mass $424.8\text{ g}$, min.\ clearance $19.50\text{ mm}$) arranged in two inversion-symmetric sublattices (4 UP $+Z$ CCW, 4 DOWN $-Z$ CW) with quadrupolar centering $z_{\mathrm{pol}} + 3 z_{\mathrm{eq}} = 0$ (\Cref{fig:blueprints}, left).
+    \item \textbf{\texttt{V2-B} (radial rival):} 8 identical solenoids ($424.8\text{ g}$, clearance $18.99\text{ mm}$) oriented radially along the eight octahedral face normals (air-core OctoMag symmetry; \Cref{fig:blueprints}, right).
+    \item \textbf{\texttt{V0-A} (pyramidal anchor):} 8 coaxial triangular pyramids from \texttt{TC-2026-01} ($537.9\text{ g}$, clearance $1.76\text{ mm}$) included to verify shape invariance of the dynamic mechanism.
+    \item \textbf{Classical baselines:} \texttt{XYZ} (3-channel orthogonal Helmholtz cage, $346.6\text{ g}$), \texttt{AH-6} (6-coil triaxial anti-Helmholtz, $522.2\text{ g}$), and \texttt{AH-2} (2-coil uniaxial $\pm Z$ anti-Helmholtz extracted identically from the $Z$ pair of \texttt{AH-6}, $174.1\text{ g}$).
+\end{itemize}
+
+Every winding polyline is explicitly closed via a central coaxial return path ($\nabla\cdot\mathbf{J}=0$), verified deterministically across all six topologies to machine precision ($\max \|\mathbf{p}_{\mathrm{end}}-\mathbf{p}_0\| = 0$, $\max \|\sum_s \Delta\mathbf{l}_s\| \le 4.79\times 10^{-16}\text{ m}$). As confirmed in our diagnostic control, omitting the coaxial return leaves a net axial current element that degrades the octupolar decay of even modes ($r^{-5.00}$ with return vs.\ $r^{-4.90}$ without return, and $r^{-2.61}$ in dipole-bearing modes).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.47\textwidth]{fig1_blueprints_va.png}\hfill
+\includegraphics[width=0.47\textwidth]{fig1_blueprints_vb.png}
+\caption{Orthographic engineering blueprints ($XY$ top view and $XZ$ side view) of the two equal-mass ($424.8\text{ g}$) eight-solenoid candidates: \texttt{V2-A} coaxial $\pm Z$ quadrupole-centered array (left) and \texttt{V2-B} radial octahedral array (right). Dashed lines denote the open central octahedral working cavity ($R_{\mathrm{cav}} = 35\text{ mm}$).}
+\label{fig:blueprints}
+\end{figure}
+
+\subsection{Explicit Spectral Plan}
+In air ($\mu = \mu_0$, $\lambda_0 \approx 3000\text{ m} \gg R$), the magnetic map $\mathbf{B}(\mathbf{r},t) = \mathbf{A}(\mathbf{r})\mathbf{I}(t)$ is linear and quasi-static, while copper losses depend on frequency via DC resistance $R_{\mathrm{DC}}$ versus skin- and proximity-effect AC resistance $R_{\mathrm{AC}}(f)$~\cite{dowell1966,ferreira1992eddy}. To avoid conflating distinct physical regimes, we separate three operating modes:
+\begin{enumerate}[noitemsep,topsep=3pt]
+    \item \textbf{Regime 1a (Quasi-static / DC FFP steering, $f_{\mathrm{sel}} \to 0$, $R_{\mathrm{DC}}$):} real currents $\mathbf{I}\in\mathbb{R}^N$ for static or slowly swept FFPs (minimum-$B$ traps, DC selection stage of MPI~\cite{knopp2012mpi_book}, DC micromanipulation). No AC phase jitter applies.
+    \item \textbf{Regime 1b (Coherent AC stationary null, $f_0 = 100\text{ kHz}$, $0^\circ/180^\circ$, $R_{\mathrm{AC}}$, $P_{\mathrm{TARGET}} = 0.669728\text{ W}$):} envelope-modulated standing null of an oscillating AC field. \emph{Explicit physical distinction:} this mode is \textbf{not} conventional MPI (which pairs DC selection with an AC drive field), but rather selective AC field-nulling / localized hyperthermia; it preserves 1:1 traceability to \texttt{TC-2026-02} and probes AC phase-jitter sensitivity.
+    \item \textbf{Regime 2 (3D quadrature rotating fields, $\tilde{\mathbf{I}}_{\mathrm{rms}} = \frac{1}{\sqrt{2}}(\mathbf{I}_c - j\mathbf{I}_s) \in \mathbb{C}^N$):} evaluated at $f_0 = 100\text{ kHz}$ ($R_{\mathrm{AC}}$) with direct linear scaling to low-frequency rotation ($10$--$100\text{ Hz}$, $R_{\mathrm{DC}}$).
+\end{enumerate}
+
+\subsection{Exact Degrees-of-Freedom Analysis \textnormal{[Analytical]}}
+Let $\mathbf{M}_{\mathrm{dip}} \in \mathbb{R}^{3\times N}$ be the exact segment-by-segment dipole matrix ($\mathbf{m}_k = \frac{1}{2}\oint_{\mathcal{C}_k} \mathbf{r}'\times d\mathbf{l}'$), $\mathbf{Q} \in \mathbb{R}^{5\times N}$ the traceless symmetric harmonic quadrupole matrix ($l=2$), $\mathbf{A}(\mathbf{r}_0) \in \mathbb{R}^{3\times N}$ the local field matrix ($\mathbf{B}(\mathbf{r}_0) = \mathbf{A}(\mathbf{r}_0)\mathbf{I}$), and $\mathbf{G}(\mathbf{r}_0) = \nabla\mathbf{B}(\mathbf{r}_0) \in \mathbb{R}^{3\times 3}$ the field-gradient tensor. Because $\nabla\cdot\mathbf{B} = 0$ forces an axial quadrupole to split gradients as $(-\tfrac{1}{2}, -\tfrac{1}{2}, +1)$, using $\|\mathbf{G}\|_F$ alone could mask degeneration into an FFL. We therefore quantify true 3D FFP confinement by the \textbf{smallest singular value} $g_{\min}(\mathbf{r}_0) \equiv \sigma_{\min}(\mathbf{G}(\mathbf{r}_0))$ alongside condition number $\kappa(\mathbf{G}) = \sigma_{\max}/\sigma_{\min}$.
+
+\begin{lemma}[Radial-Array Structural Lock — Analytical]
+\label{lem:radial}
+For any centrally symmetric array of $N$ identical coils whose axes concur radially at the origin (\texttt{V2-B}, \texttt{V0-B}, \texttt{AH-6}, \texttt{AH-2}, or air-core OctoMag), axial symmetry of each coil about its radial unit vector implies $\mathbf{B}_k(\mathbf{0}) = \alpha_0\,\mathbf{m}_k$ with a single positive scalar $\alpha_0$ for all $k=1,\dots,N$. By superposition,
+\begin{equation}
+\mathbf{B}(\mathbf{0}) = \alpha_0\,\mathbf{m}(\mathbf{I}) \qquad \forall\,\mathbf{I}\in\mathbb{C}^N.
+\label{eq:radial_lock}
+\end{equation}
+Consequently, enforcing $\mathbf{m}(\mathbf{I})=\mathbf{0}$ forces $\mathbf{B}(\mathbf{0})\equiv\mathbf{0}$ identically: radial arrays possess \textbf{0 degrees of freedom} for self-shielded central rotating fields or off-origin FFP displacement without injecting a far-field dipole $\|\mathbf{m}\| = \|\mathbf{B}(\mathbf{0})\|/\alpha_0 > 0$ ($r^{-3}$ leakage).
+\end{lemma}
+
+\begin{theorem}[Exact Dipole- and Quadrupole-Free Subspace of \texttt{V2-A} — Analytical]
+\label{thm:v2a}
+In the eight-coil coaxial array \texttt{V2-A} centered via $z_{\mathrm{pol}} + 3 z_{\mathrm{eq}} = 0$, every winding lies in horizontal $XY$ planes with an inversion partner under $\mathcal{P}:\mathbf{r}\to-\mathbf{r}$. Therefore:
+\begin{enumerate}[noitemsep,topsep=2pt]
+    \item $m_x(\mathbf{I}) \equiv 0$ and $m_y(\mathbf{I}) \equiv 0$ identically, so $\operatorname{rank}(\mathbf{M}_{\mathrm{dip}}) = 1$ and $\dim(\ker \mathbf{M}_{\mathrm{dip}}) = 8 - 1 = 7$, splitting orthogonally under spatial inversion into four odd (dark-pair) modes and three even (zero-dipole bright-pair) modes:
+    \begin{equation}
+    \ker(\mathbf{M}_{\mathrm{dip}}^{\mathrm{V2\text{-}A}}) = \mathcal{V}_{\mathrm{dark}}^{\mathrm{odd}}\;(\dim=4) \;\oplus\; \mathcal{V}_{\mathrm{bright},0}^{\mathrm{even}}\;(\dim=3).
+    \end{equation}
+    \item Under spatial inversion $\mathcal{P}$, even current modes carry only odd magnetic multipoles ($l=1,3,5,\dots$). Imposing $\mathbf{m}=\mathbf{0}$ ($l=1$) automatically annihilates the entire magnetic quadrupole tensor ($\mathbf{Q}\equiv\mathbf{0}$, $l=2$) even for finite 3D solenoids with inverted coaxial returns, yielding octupolar ($r^{-5}$) far-field decay across all of $\mathcal{V}_{\mathrm{bright},0}^{\mathrm{even}}$.
+    \item By $C_{3v}$ symmetry of the off-axis equatorial coils ($\rho_0 = 57.735\text{ mm}$, $z_{\mathrm{eq}} \neq 0$), $\mathbf{B}_k(\mathbf{0})$ is non-collinear with $\mathbf{m}_k$, breaking \Cref{lem:radial} and giving $\operatorname{rank}(\mathbf{A}(\mathbf{0})|_{\mathcal{V}_{\mathrm{bright},0}^{\mathrm{even}}}) = 3$ (full 3D central field synthesis).
+    \item Intersecting $\ker(\mathbf{M}_{\mathrm{dip}}) \cap \ker(\mathbf{Q})$ retains the unique centered uniform dark mode $\mathbf{d}_{\mathrm{unif}}$ ($r^{-6}$, native FFP gradient $\mathbf{G}_0 = \operatorname{diag}(-g_z/2,-g_z/2,+g_z)$) plus the three even modes:
+    \begin{equation}
+    \mathcal{V}_{m=0,Q=0}^{\mathrm{V2\text{-}A}} = \ker\!\begin{bmatrix}\mathbf{M}_{\mathrm{dip}} \\ \mathbf{Q}\end{bmatrix} = \operatorname{span}\{\mathbf{d}_{\mathrm{unif}}\} \oplus \mathcal{V}_{\mathrm{bright},0}^{\mathrm{even}}, \qquad \dim(\mathcal{V}_{m=0,Q=0}^{\mathrm{V2\text{-}A}}) = 4.
+    \label{eq:subspace4}
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\Cref{tab:dof} summarizes the resulting degrees of freedom across all six topologies. In \texttt{V2-A}, solving $\mathbf{A}(\mathbf{r}_0)\mathbf{I}=\mathbf{0}$ within the 4D subspace $\mathcal{V}_{m=0,Q=0}$ leaves $4-3=1$ scalar DoF (fixed by $P_{\mathrm{TARGET}}$), uniquely determining a dipole- and quadrupole-free FFP at any regular point $\mathbf{r}_0$ (\textbf{Mode S-1}), whereas relaxing to $\ker(\mathbf{M}_{\mathrm{dip}})$ ($7-3=4$ DoF, \textbf{Mode S-2}) or unconstrained $\mathbb{R}^8$ ($8-3=5$ DoF, \textbf{Mode S-3}) traces the full Pareto frontier between gradient strength and $B_{5R}$. Similarly, choosing $\mathbf{I}_c, \mathbf{I}_s \in \mathcal{V}_{\mathrm{bright},0}^{\mathrm{even}}$ such that $\mathbf{A}(\mathbf{0})\mathbf{I}_c = B_0\hat{\mathbf{e}}_1$ and $\mathbf{A}(\mathbf{0})\mathbf{I}_s = B_0\hat{\mathbf{e}}_2$ synthesizes a circularly polarized ($\mathrm{AR}=1$) rotating field in \emph{any} 3D plane with $\mathbf{m}(t)\equiv\mathbf{0}$ and $\mathbf{Q}(t)\equiv\mathbf{0}$ at every instant $t$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact analytical degrees-of-freedom decomposition across the six evaluated coil topologies (\Cref{lem:radial} and \Cref{thm:v2a}).}
+\label{tab:dof}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+Topology & $N$ & $\operatorname{rank}(\mathbf{M}_{\mathrm{dip}})$ & $d_m$ ($\mathrm{odd}+\mathrm{even}$) & $d_{m,Q}$ & $\operatorname{rank}\mathbf{A}(\mathbf{0})|_{\mathbf{m}=0}$ & 3D FFP ($\mathbf{m}=0$) & 3D Rot.\ ($\mathbf{m}=0$) \\
+\midrule
+\textbf{\texttt{V2-A}} (coaxial $\pm Z$) & 8 & \textbf{1} & \textbf{7} ($4+3$) & \textbf{4} ($1+3$) & \textbf{3 (full)} & Yes ($r^{-5}$ in S-1) & Yes ($r^{-5}$, $\mathbf{Q}\equiv\mathbf{0}$) \\
+\texttt{V0-A} (pyramidal $\pm Z$) & 8 & 1 & 7 ($4+3$) & 3 ($0^*+3$) & 3 (full) & Yes ($r^{-4}$--$r^{-5.57}$) & Yes ($r^{-5}$ ideal) \\
+\texttt{V2-B} (radial OctoMag) & 8 & 3 & 5 ($4+1$) & 2 ($1+1$) & 0 (Lem.~\ref{lem:radial}) & Locked at $\mathbf{0}$ & No ($r^{-3}$ req.) \\
+\texttt{AH-6} (triaxial AH) & 6 & 3 & 3 ($3+0$) & 0 & 0 (Lem.~\ref{lem:radial}) & Locked at $\mathbf{0}$ & No ($r^{-3}$ req.) \\
+\texttt{AH-2} (uniaxial $\pm Z$) & 2 & 1 & 1 ($1+0$) & 0 & 0 (Lem.~\ref{lem:radial}) & Locked (1D if $\mathbf{m}\neq 0$) & Impossible \\
+\texttt{XYZ} (Helmholtz 3ch) & 3 & 3 & 0 ($0+0$) & 0 & 0 & No FFP ($\mathbf{G}_0=\mathbf{0}$) & No ($\mathbf{m}\neq 0$, $r^{-3}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Methods, Verification, and Preregistered Criteria}
+\label{sec:methods}
+
+\subsection{Electromagnetic Solver, Complex Phasors, and Pareto Formulation}
+Magnetic fields are computed via exact 3D finite-segment Biot--Savart integration (\texttt{Magpylib} via \texttt{simulacion/\allowbreak em\_core.py}), with AC resistance $R_{\mathrm{AC}}(100\text{ kHz})$ modeled by Bessel skin-effect plus Ferreira proximity losses~\cite{ferreira1992eddy}, DC resistance $R_{\mathrm{DC}} = \rho_{\mathrm{Cu}} L_{\mathrm{wire}}/(\pi r_w^2)$ ($\rho_{\mathrm{Cu}} = 1.724\times 10^{-8}\ \Omega\cdot\text{m}$), and self/mutual inductances ($L_i, M_{ij}$) by subdivided Neumann integration~\cite{shamonina2002}. All power-normalized comparisons enforce $P = \sum_k R_{\mathrm{AC},k} |\tilde{I}_{\mathrm{rms},k}|^2 = P_{\mathrm{TARGET}} = 0.669728\text{ W}$ (matching \texttt{TC-2026-01}/\texttt{02}).
+
+For quadrature and phase-perturbed AC excitation, far-field RMS magnitudes are evaluated strictly from the \textbf{complete complex RMS phasor}, $B_{\mathrm{rms}}(\mathbf{r}) = \sqrt{\|\mathbf{B}_{\mathrm{Re}}(\mathbf{r})\|^2 + \|\mathbf{B}_{\mathrm{Im}}(\mathbf{r})\|^2}$, avoiding the $2/\pi$ bias of time-averaged rectified cosines. Axial ratio is computed on the magnetic field ellipse at the origin from the singular values of $[\operatorname{Re}\mathbf{B}(\mathbf{0}), \operatorname{Im}\mathbf{B}(\mathbf{0})]$, $\mathrm{AR} = \sigma_1/\sigma_2$. Far-field spheres at $2R, 3R, 5R, 7R, 10R$ ($200$--$1000\text{ mm}$) use Fibonacci sampling; radial decay slopes are measured directly between $5R$ and $10R$. Pareto frontiers sweep normalized leakage weight $\lambda/\lambda_0 \in [10^{-5}, 10^6]$ ($\lambda_0 = \operatorname{tr}(\mathbf{H}_P)/\operatorname{tr}(\mathbf{H}_{5R})$) with every solution renormalized strictly to $P = P_{\mathrm{TARGET}}$ before evaluating $B_{5R}$ and $g_{\min}/\sqrt{P}$.
+
+\subsection{Monte Carlo Tolerance Protocol and Analytical Discard of Open-V}
+Sensitivity to manufacturing and driver imperfections is evaluated over $N = 1000$ paired Monte Carlo trials (\texttt{MC\_SEED = 202603}) combining mechanical coil perturbations ($\pm 0.2\text{ mm}$ translation, $\pm 0.5^\circ$ tilt, checked for zero inter-coil collisions via \texttt{cKDTree}), current amplitude error ($\pm 1\%$), and phase jitter $\sigma_\phi \in \{0.1^\circ, 0.5^\circ, 1.0^\circ, 2.0^\circ, 3.0^\circ, 5.0^\circ\}$ under closed-loop current control (\texttt{Ctrl-I}). Worst-case 5\% shielding ($p_{05}$ attenuation in dB) is computed strictly from the 95th percentile of leakage field, $\mathrm{np.percentile}(B_{5R}, 95)$, referenced explicitly to the displaced \texttt{AH-6} baseline at $r_0 = 15\text{ mm}$ ($106.782\text{ nT}$) for FFP modes.
+
+Analytically, under open-loop voltage drive (\texttt{Open-V}) at resonance ($f_0 = 100\text{ kHz}$, $Q = 35.91$ in \texttt{V2-A}), independent $\pm 1\%$ per-channel $L/C$ tolerances produce phase detuning $\Delta\phi_k \approx \arctan(Q\,\delta(L_k C_k)/(L_k C_k)) \sim 21^\circ$--$32^\circ$, destroying both dipole cancellation and $90^\circ$ quadrature. \texttt{Open-V} is therefore ruled out analytically as a viable dynamic regime (with a 200-trial numerical check retained for continuity with \texttt{TC-2026-02}), and series-connected static wiring is noted as structurally incompatible with independent channel modulation.
+
+\subsection{Independent Zero-Shared-Code Recalculation and Verification Suite}
+Prior to manuscript drafting, an autonomous verification script (\texttt{audit/\allowbreak recalculo\_independiente\_tc03.py}) implemented finite-segment Biot--Savart purely in \texttt{numpy}/\texttt{math} without importing \texttt{em\_core.py} or \texttt{Magpylib}. All 45/45 checks passed: relative discrepancy against \texttt{summary\_metrics.json} was $< 0.1\%$ across static, displaced-FFP, and rotating regimes; \texttt{AH-2} agreed with the closed-form analytical anti-Helmholtz axial gradient to $3.4\times 10^{-4}$ ($< 0.5\%$); $r_0 = 0$ reproduced the frozen \texttt{TC-2026-02} anchors exactly (\texttt{V2-A}: $0.980\text{ nT}$, $r^{-6.00}$; \texttt{V2-B}: $0.829\text{ nT}$; \texttt{XYZ}: $240.585\text{ nT}$; \texttt{AH-6}: $123.142\text{ nT}$); \Cref{lem:radial} collinearity held within $0.73\%$ (\texttt{V2-B}) and $0.01\%$ (\texttt{AH-6}, \texttt{AH-2}); and \Cref{thm:v2a} kernel dimensions matched machine precision ($|\mathbf{m}|, |\mathbf{Q}| \le 10^{-17}$). All 20 CrossRef/DataCite-verified DOI references, 3 patent records, JSON-to-LaTeX tables, EXIF-free figures, and SHA-256 hashes (in \texttt{manifest.json}) passed the automated consistency suite (\texttt{audit/qa\_tc03.py}).
+
+\FloatBarrier
+% ============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{3D FFP Steering Volume, Uniqueness, and Baseline Comparison (\texttt{H1})}
+\Cref{fig:ffp} and \Cref{tab:ffp} present the \textbf{[Simulated]} FFP steering performance of \texttt{V2-A} in the strict 4-DoF subspace $\mathcal{V}_{m=0,Q=0}$ (\textbf{Mode S-1}). At the origin ($r_0 = 0$), \texttt{V2-A} exhibits $g_{\min}(0) = 1.390\text{ mT/m}$ ($\kappa = 2.004$) and hexadecapolar leakage $B_{5R} = 0.980\text{ nT}$ ($r^{-6.00}$). As the FFP is steered outward, $g_{\min}(r_0)$ decreases smoothly while remaining above the $50\%\,g_{\min}(0)$ non-degeneracy threshold up to $r_{\mathrm{FFP}} = \ValFfpRffpZ\text{ mm}$ along $Z$, $\ValFfpRffpX\text{ mm}$ along $X$, $\ValFfpRffpDiag\text{ mm}$ along $[1,1,1]$, and $\ValFfpRffpY\text{ mm}$ along $Y$ (reflecting the slight three-fold azimuthal anisotropy of $C_{3v}$). Exhaustive 3D grid checks across $r \le 25\text{ mm}$ confirm \textbf{zero spurious secondary nulls} (0/200 test points below $1.77\times 10^{-7}\text{ T}$ outside a $3\text{ mm}$ neighborhood of $\mathbf{r}_0$).
+
+At the preregistered benchmark displacement $r_0 = 15\text{ mm}$ along $Z$, \texttt{V2-A} maintains octupolar decay ($r^{-5.04}$, $B_{5R} = 2.378\text{ nT}$, $g_{\min} = 0.709\text{ mT/m}$, $\kappa = 2.009$). In contrast, displacing the FFP in \texttt{AH-6} or \texttt{V2-B} breaks $\mathbf{m}=\mathbf{0}$ (\Cref{lem:radial}), collapsing their far-field decay to $r^{-3.15}$--$r^{-3.84}$ and raising $B_{5R}$ to $106.78\text{ nT}$ (\texttt{AH-6}) and $10.68\text{ nT}$ (\texttt{V2-B}, at nearly half the gradient $g_{\min} = 0.381\text{ mT/m}$). Thus, \texttt{V2-A} reduces $5R$ leakage by \textbf{$+33.04\text{ dB}$ vs.\ \texttt{AH-6}}, \textbf{$+17.08\text{ dB}$ vs.\ \texttt{V0-A}}, and \textbf{$+13.04\text{ dB}$ vs.\ \texttt{V2-B}} (and by $+18.4\text{ dB}$ vs.\ \texttt{V2-B} in the normalized gradient-to-leakage ratio $g_{\min}R_{\mathrm{cav}}/B_{5R}$). Uniaxial \texttt{AH-2} cannot steer off the $Z$ axis at all.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_ffp_3d_steering.png}
+\caption{3D FFP steering in \texttt{V2-A} ($\mathcal{V}_{m=0,Q=0}$, $P = 0.6697\text{ W}$). Left: smallest gradient singular value $g_{\min}(r_0)$ along $Z$, $X$, $Y$, and $[1,1,1]$ relative to the $50\%\,g_{\min}(0)$ threshold. Center: far-field leakage $B_{5R}$ at $r_0 = 15\text{ mm}$ ($Z$) against displaced \texttt{AH-6}, \texttt{V2-B}, and \texttt{V0-A}. Right: $XZ$ cross-section of $|\mathbf{B}|$ (\texttt{LogNorm}) with streamlines confirming an isolated 3D FFP at $z_0 = 15\text{ mm}$ ($\times$).}
+\label{fig:ffp}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Displaced FFP performance at $r_0 = 15\text{ mm}$ ($Z$ axis) at equal AC copper dissipation $P_{\mathrm{TARGET}} = 0.6697\text{ W}$ (auto-generated from \texttt{summary\_metrics.json}).}
+\label{tab:ffp}
+\footnotesize
+\input{tables/tab_ffp_r15.tex}
+\end{table}
+
+\subsection{Self-Shielded 3D Rotating Magnetic Fields (\texttt{H2}) and Multi-Distance Scaling}
+\Cref{fig:rot} and \Cref{tab:rot} report quadrature 3D rotating-field synthesis across the canonical planes $XY$, $XZ$, and $YZ$ (and the tilted $[1,1,1]$ verification plane). Within $\mathcal{V}_{\mathrm{bright},0}^{\mathrm{even}}$, \texttt{V2-A} produces exact circular polarization ($\mathrm{AR} = 1.000000$, $|\mathbf{m}| \le 2.1\times 10^{-17}\text{ A}\cdot\text{m}^2$, $|\mathbf{Q}| \le 1.5\times 10^{-18}$) and pure octupolar far-field decay ($r^{-5.00}$) across $2R$--$10R$ ($200$--$1000\text{ mm}$), with $B_{5R} = 5.78$--$5.93\text{ nT}$. Every radial or orthogonal baseline (\texttt{V2-B}, \texttt{XYZ}, \texttt{AH-6}) necessarily radiates as a dipole ($r^{-3.00}$), producing $111.6$--$572.1\text{ nT}$ at $5R$.
+
+Because \texttt{V2-A} decays as $r^{-5.00}$ while \texttt{V2-B} and \texttt{XYZ} decay as $r^{-3.00}$ (direct Biot--Savart profiles from $2R=200\text{ mm}$ to $10R=1000\text{ mm}$ in \Cref{fig:rot}, right), the shielding advantage scales asymptotically as $\Delta\mathrm{dB}(r) \approx \Delta\mathrm{dB}(5R) + 40\log_{10}(r/5R)$ ($+12.04\text{ dB}$ per doubling of distance, with minor near-field higher-multipole deviations at $2R$). Reporting \emph{both} normalizations for $XY$ rotation: (i) at \textbf{equal power $P$}, \texttt{V2-A} outperforms \texttt{V2-B} by $\approx +9.8\text{ dB}$ ($2R$), $+16.8\text{ dB}$ ($3R$), $+25.7\text{ dB}$ ($5R$), $+31.6\text{ dB}$ ($7R$), and $+37.8\text{ dB}$ ($10R$), and outperforms \texttt{XYZ} from $\approx +19.7\text{ dB}$ ($2R$) to $+47.6\text{ dB}$ ($10R$); (ii) at \textbf{equal central rotating field $B_{\mathrm{rot}}(\mathbf{0})$} (subtracting the $-6.29\text{ dB}$ penalty vs.\ \texttt{V2-B} and $-16.65\text{ dB}$ penalty vs.\ \texttt{XYZ}), the advantage is modest at $2R$ ($\approx +3.5\text{ dB}$ vs.\ \texttt{V2-B} and $+3.0\text{ dB}$ vs.\ \texttt{XYZ}), rises to $+19.4\text{ dB}$ (\texttt{V2-B}) and $+18.9\text{ dB}$ (\texttt{XYZ}) at $5R$ ($+21.4 / +20.9\text{ dB}$ in $XZ, YZ$), and reaches $\approx +31.5 / +31.0\text{ dB}$ at $10R$.
+
+Crucially, even after accounting for the power penalty of dipole cancellation ($-6.29\text{ dB}$ in $XY$ and $-4.11\text{ dB}$ in $YZ$ vs.\ equal-mass \texttt{V2-B}; $-14.5$ to $-16.7\text{ dB}$ vs.\ unshielded \texttt{XYZ}), \texttt{V2-A} achieves a dimensionless useful-to-leakage ratio $B_{\mathrm{rot}}(\mathbf{0})/B_{5R}$ of \textbf{$\ValRotEffXY\text{ dB}$ ($XY$)} and \textbf{$\ValRotEffXZ\text{ dB}$ ($XZ, YZ$)}, outperforming \texttt{XYZ} ($58.1\text{ dB}$) by $+18.9$ to $+20.9\text{ dB}$, \texttt{V2-B} ($57.6\text{ dB}$) by $+19.4$ to $+21.4\text{ dB}$, and \texttt{AH-6} ($51.2\text{ dB}$) by $+25.8$ to $+27.7\text{ dB}$. The legacy pyramidal anchor \texttt{V0-A} confirms the same structural mechanism ($75.0$--$77.1\text{ dB}$), while \texttt{V2-A} improves $B_{5R}$ by $\sim 4\text{ dB}$ with $11\times$ larger inter-coil clearance.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_rotating_fields_3d.png}
+\caption{3D rotating magnetic field benchmark ($P = 0.6697\text{ W}$). Left: useful-to-leakage efficiency $B_{\mathrm{rot}}(\mathbf{0})/B_{5R}$ across $XY$, $XZ$, and $YZ$ planes. Center: $5R\to 10R$ radial decay slope (\texttt{V2-A} $r^{-5.00}$ vs.\ \texttt{XYZ} $r^{-3.00}$). Right: direct Biot--Savart radial profiles from $2R = 200\text{ mm}$ to $10R = 1000\text{ mm}$ ($XY$ rotation).}
+\label{fig:rot}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{3D circularly polarized rotating-field metrics at $P_{\mathrm{TARGET}} = 0.6697\text{ W}$ (auto-generated from \texttt{summary\_metrics.json}).}
+\label{tab:rot}
+\footnotesize
+\input{tables/tab_rot3d.tex}
+\end{table}
+
+\subsection{Pareto Frontiers (\texttt{H3}) and Linear Engineering Scaling (\texttt{E1}--\texttt{E3})}
+\Cref{fig:pareto} maps the power-normalized Pareto frontiers ($P = P_{\mathrm{TARGET}}$) for displaced FFP ($r_0 = 15\text{ mm}$) and 3D rotation. In the low-leakage region ($B_{5R} \le 15\text{ nT}$, dashed line), \texttt{V2-A} (\texttt{S-1}) strictly dominates all competing topologies, delivering $g_{\min}/\sqrt{P} = 1.35$--$2.35\text{ mT/(m}\cdot\sqrt{\text{W}}\text{)}$ below $5\text{ nT}$. Attempting to push \texttt{AH-6} or \texttt{V2-B} below $15\text{ nT}$ collapses their FFP gradient toward zero; \texttt{AH-6} matches \texttt{V2-A}'s gradient only at $B_{5R} \approx 125$--$162\text{ nT}$. In rotating mode, \texttt{V2-A} occupies the low-leakage corner ($5.8$--$5.9\text{ nT}$, $50$--$64\ \mu\text{T}/\sqrt{\text{W}}$), whereas unshielded \texttt{V2-B} ($111.7\text{ nT}$, $103.5\ \mu\text{T}/\sqrt{\text{W}}$) and \texttt{XYZ} ($347.2\text{ nT}$, $341.3\ \mu\text{T}/\sqrt{\text{W}}$) offer higher raw field per watt only when dipolar leakage $> 100\text{ nT}$ is tolerated.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_pareto_frontiers.png}
+\caption{Power-normalized Pareto frontiers ($P = P_{\mathrm{TARGET}}$). Left: displaced FFP ($r_0 = 15\text{ mm}$) gradient efficiency $g_{\min}/\sqrt{P}$ vs.\ $B_{5R}$ across modes \texttt{S-1}, \texttt{S-2}, and \texttt{S-3}. Right: 3D rotating field amplitude $B_{\mathrm{rot}}(\mathbf{0})/\sqrt{P}$ vs.\ $B_{5R}$. The vertical dashed line marks $B_{5R} = 15\text{ nT}$.}
+\label{fig:pareto}
+\end{figure}
+
+To translate normalized benchmarks into physical engineering feasibility, \Cref{tab:scaling} scales the linear air-core \texttt{V2-A} solutions to three concrete application targets (\texttt{E1}--\texttt{E3}), separating DC ($R_{\mathrm{DC}} \approx 12.7\text{ m}\Omega$/coil, $P_{\mathrm{DC}}/P_{\mathrm{AC}} = 0.098$) from $100\text{ kHz}$ AC ($R_{\mathrm{AC}} = 134.01\text{ m}\Omega$/coil). Two clear regimes emerge:
+\begin{itemize}[noitemsep,topsep=2pt]
+    \item \textbf{Feasible in air today (\texttt{E1} and low-frequency \texttt{E2 Rot}):} a $0.5\text{ mT}$ self-shielded 3D rotating field requires only \textbf{$9.75\text{ W}$ DC ($15.74\text{ A}$, $5.5\text{ A/mm}^2$)} or $99.35\text{ W}$ at $100\text{ kHz}$ ($2.1\text{ V}$/ch); a $50\text{ mT/m}$ FFP requires $327.1\text{ W}$ DC ($94.6\text{ A}$).
+    \item \textbf{Honest air-core ceiling (\texttt{E2}/\texttt{E3} high-gradient FFP):} scaling this uncooled solid-wire air-core geometry to $0.5$--$1.0\text{ T/m}$ preclinical MPI gradients demands $32.7$--$130.9\text{ kW}$ DC ($0.33$--$1.33\text{ MW}$ at $100\text{ kHz}$) and $946$--$1892\text{ A}$, confirming quantitatively that high-gradient MPI requires Litz wire, active cooling, or soft-ferrite flux concentrators rather than bare air-core solid copper.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Linear engineering power, current, voltage, and current-density scaling for \texttt{V2-A} across targets \texttt{E1} ($50\text{ mT/m}$ FFP / $0.5\text{ mT}$ rot.), \texttt{E2} ($0.5\text{ T/m}$ / $5.0\text{ mT}$), and \texttt{E3} ($1.0\text{ T/m}$) (auto-generated from \texttt{summary\_metrics.json}).}
+\label{tab:scaling}
+\footnotesize
+\input{tables/tab_scaling_e1_e3.tex}
+\end{table}
+
+\subsection{Monte Carlo Robustness under \texttt{Ctrl-I} vs.\ \texttt{Open-V} (\texttt{H4})}
+\Cref{fig:mc} and \Cref{tab:mc} present the 1000-trial Monte Carlo results (\texttt{0/1000} geometric collisions). In DC FFP operation (Regime 1a, $r_0 = 15\text{ mm}$ along $Z$), \texttt{Ctrl-I} ($\pm 1\%$) preserves $B_{5R,p95} = 2.389\text{ nT}$, corresponding to $+33.00\text{ dB}$ $p_{05}$ attenuation against displaced \texttt{AH-6} ($106.782\text{ nT}$, consistent with the nominal $+33.04\text{ dB}$). Under $100\text{ kHz}$ AC phase jitter (Regime 1b), $B_{5R,p95}$ equals $2.392\text{ nT}$ at $\sigma_\phi = 0.1^\circ$ (agreeing with DC to $0.13\%$) and $2.876\text{ nT}$ ($+31.40\text{ dB}$) at $\sigma_\phi = 1.0^\circ$, with FFP positioning error $\delta r_{\mathrm{FFP},p95} < 0.4\text{ mm}$ (crossing the $1.5\text{ mm}$ threshold only near $\sigma_\phi \approx 2.2^\circ$). In 3D rotating mode (Regime 2), \texttt{Ctrl-I} at $\sigma_\phi = 1.0^\circ$ holds $> +28\text{ dB}$ shielding and $|\mathrm{AR}_{p95}-1| = 0.0105 \ll 0.05$. Conversely, the numerical \texttt{Open-V} verification confirms median phase detuning $\Delta\phi_{\mathrm{med}} = \ValMcOpenVDphi^\circ$ ($p_{95} = 32.2^\circ$) under $\pm 1\%\,L/C$ tolerances, validating the analytical discard of open-loop voltage excitation for dynamic multi-channel control.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig5_monte_carlo_phase.png}
+\caption{1000-trial Monte Carlo sensitivity of \texttt{V2-A} under \texttt{Ctrl-I} ($\pm 0.2\text{ mm}$, $\pm 0.5^\circ$, $\pm 1\%$ amplitude) vs.\ phase jitter $\sigma_\phi \in [0.1^\circ, 5.0^\circ]$. Left: $p_{05}$ attenuation at $5R$ referenced to displaced \texttt{AH-6} ($106.782\text{ nT}$). Center: 95th-percentile FFP positioning error $\delta r_{\mathrm{FFP},p95}$ with $1.5\text{ mm}$ threshold. Right: 95th-percentile rotating axial-ratio deviation $|\mathrm{AR}_{p95}-1|$ with $0.05$ threshold.}
+\label{fig:mc}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Monte Carlo \texttt{Ctrl-I} ($N=1000$) 95th-percentile rotating axial-ratio error and FFP AC leakage vs.\ phase jitter $\sigma_\phi$ (auto-generated from \texttt{summary\_metrics.json}).}
+\label{tab:mc}
+\footnotesize
+\input{tables/tab_mc_ctrlI.tex}
+\end{table}
+
+\FloatBarrier
+% ============================================================================
+\section{Discussion, Preregistered Verdict, and Limitations}
+\label{sec:discussion}
+
+\subsection{Evaluation of Preregistered Hypotheses, Power Trade-Off, and \texttt{G-B} Verdict}
+Evaluating the frozen \texttt{T-000} v1.1.0 criteria without post-hoc modification yields:
+\begin{itemize}[noitemsep,topsep=2pt]
+    \item \textbf{\texttt{H1} (3D FFP steering):} \emph{Partially confirmed.} \texttt{V2-A} satisfies $r_{\mathrm{FFP}} \ge 15\text{ mm}$ along $Z$, $X$, and $[1,1,1]$ with 0 spurious nulls, octupolar decay ($r^{-5.04}$), and $+33.04\text{ dB}$ ($+17.08\text{ dB}$) advantage over \texttt{AH-6} (\texttt{V0-A}); however, $r_{\mathrm{FFP}} = \ValFfpRffpY\text{ mm}$ along $Y$ (due to $C_{3v}$ azimuthal symmetry) and raw $B_{5R}$ advantage over 8-coil \texttt{V2-B} is $+13.04\text{ dB}$ ($1.96\text{ dB}$ below the strict $+15\text{ dB}$ all-baseline threshold, though $+18.4\text{ dB}$ in $g_{\min}R_{\mathrm{cav}}/B_{5R}$).
+    \item \textbf{\texttt{H2} (3D rotating fields):} \emph{Confirmed} ($\mathrm{AR}=1.000000$, $r^{-5.00}$, $\ValRotEffXY\text{ dB}$ in $XY$ and $\ValRotEffXZ\text{ dB}$ in $XZ/YZ$, $-4.1$ to $-6.3\text{ dB}$ power penalty vs.\ equal-mass \texttt{V2-B}).
+    \item \textbf{\texttt{H3} (Pareto dominance):} \emph{Confirmed} in $B_{5R} \le 15\text{ nT}$ for both FFP and rotation.
+    \item \textbf{\texttt{H4} (Monte Carlo \texttt{Ctrl-I}):} \emph{Confirmed} ($0/1000$ collisions, $+33.00\text{ dB}$ DC / $+31.40\text{ dB}$ AC FFP at $\sigma_\phi = 1.0^\circ$, $\delta r_{\mathrm{FFP},p95} < 0.4\text{ mm}$, $|\mathrm{AR}_{p95}-1| = 0.0105$).
+\end{itemize}
+
+\textbf{Power cost vs.\ equal-field shielding context.} Achieving the same central rotating field amplitude $B_{\mathrm{rot}}(\mathbf{0})$ as an unshielded \texttt{XYZ} Helmholtz cage incurs a $-16.7\text{ dB}$ ($XY$) to $-14.5\text{ dB}$ ($XZ/YZ$) penalty in $B_{\mathrm{rot}}/\sqrt{P}$---corresponding to $\sim 47\times$ ($XY$) or $\sim 28\times$ ($XZ/YZ$) more copper power than \texttt{XYZ}, and $\sim 4.2\times$ ($XY$) or $\sim 2.6\times$ ($XZ/YZ$) more power than equal-mass \texttt{V2-B}. Comparing strictly at \textbf{equal useful rotating field} $B_{\mathrm{rot}}(\mathbf{0}) = 0.5\text{ mT}$ (\texttt{E1}, $XY$, scaling \texttt{V2-A} by $12.18\times$ from $41.05\ \mu\text{T}$ at $0.6697\text{ W}$), \texttt{V2-A} dissipates $9.75\text{ W}$ DC ($99.4\text{ W}$ AC) and produces $B_{5R} = 70.4\text{ nT}$ at $0.5\text{ m}$, whereas \texttt{XYZ} at the same $0.5\text{ mT}$ produces $B_{5R} = 621.5\text{ nT}$ ($+18.9\text{ dB}$ advantage for \texttt{V2-A}; $+20.9\text{ dB}$ in $XZ/YZ$, $55.6\text{ nT}$ vs.\ $621.5\text{ nT}$) and \texttt{V2-B} produces $659.0\text{ nT}$ ($+19.4\text{ dB}$). Consequently, \texttt{V2-A} is \emph{not} competitive in unshielded laboratories where ambient $50\text{ Hz}$ noise exceeds hundreds of nT and dipolar stray fields are harmless. Its practical niche is compact instrumentation operating \emph{inside magnetically shielded rooms (MSRs) or near zero-field optically pumped magnetometers (SERF OPMs)}, where $> 600\text{ nT}$ dipolar stray fields at $0.5\text{ m}$ magnetize passive mu-metal walls or exceed the narrow dynamic range of adjacent sensors, and \texttt{V2-A} provides $18.9$--$20.9\text{ dB}$ lower $5R$ leakage at equal central field without adding a secondary outer active-shielding layer.
+
+Accordingly, the automated verification suite records an honest \textbf{partial-GO} (\texttt{GO\_PARCIAL}) verdict for program gate \texttt{G-B}: dynamic self-shielded operation of \texttt{V2-A} is validated for low-to-moderate field applications ($r \le 12.5$--$15\text{ mm}$ FFP volume, $\sigma_\phi \le 1.0^\circ$ MIMO current-control specification), while high-gradient ($> 0.5\text{ T/m}$) applications require conductor/core upgrades.
+
+\subsection{Limitations and Reproducible Bench Validation Protocol}
+This is a \textbf{computational study in air (TRL 2--3) without experimental bench validation}. Five physical and modeling limitations are explicitly noted: (i) full 3D volumetric eddy currents, distributed winding capacitance $C_p$ at $100\text{ kHz}$, and direct benchmarking against double-layer actively shielded target-field cages (Mansfield--Chapman~\cite{mansfield1986shielded} and Turner~\cite{turner1986target} designs) are scheduled for follow-up study \texttt{TC-2026-04}; (ii) feed leads and interconnections between drivers and coils are not modeled and must use tightly twisted pairs or coaxial routing so that lead-loop dipoles do not dominate far-field leakage at the nanotesla scale; (iii) \Cref{tab:scaling} evaluates series-resonant terminal voltage $V_{\mathrm{rms}} = \max_k |(\mathbf{Z}(\omega_0)\tilde{\mathbf{I}})_k|$ including the full mutual-inductance matrix $\mathbf{M}$: because \texttt{V2-A} exhibits very weak inter-coil coupling ($k_{\max} = 0.00537$, $kQ = 0.193$, $\omega_0 M_{\max} = 0.026\ \Omega \ll R_{\mathrm{AC}} = 0.134\ \Omega$), quadrature mutual EMF adds only $\sim 2\%$ to the resistive drop $R_{\mathrm{AC}} I_{\mathrm{rms}}$ (e.g., $2.15\text{ V}$ vs.\ $2.11\text{ V}$ at $15.74\text{ A}$ in \texttt{E1} rotation, and $13.0\text{ V}$ vs.\ $12.7\text{ V}$ in \texttt{E1} FFP), while closed-loop 8-channel MIMO controller stability and transient response remain for \texttt{TC-2026-07}; (iv) spatial homogeneity of the rotating field over the full $r \le 35\text{ mm}$ cavity (beyond the origin $\mathbf{0}$) and thermal dissipation above \texttt{E1} require volumetric characterization; and (v) all results are linear air-core simulations. To enable independent experimental replication, a benchtop verification requires: (1) eight 3D-printed cylindrical formers ($r = 18.5\text{ mm}$, $N = 18$, $\varnothing 1.9\text{ mm}$ enameled wire) with the four DOWN sublattice coils wound as exact point-inversion images of the four UP coils---opposite helix chirality (handedness of the pitch advance) as well as inverted central coaxial return paths, rather than merely reversing terminal polarity---mounted to $\pm 0.2\text{ mm}$ tolerance with twisted-pair feed leads; (2) eight synchronized bipolar current-controlled H-bridge or linear drivers ($\pm 1\%$ amplitude, $\le 1^\circ$ phase lock); and (3) three-axis Hall/fluxgate mapping inside $r \le 25\text{ mm}$ (confirming $g_{\min}$ and zero shift at $z_0 = 15\text{ mm}$) paired with a calibrated pickup loop at $5R = 0.50\text{ m}$ comparing \texttt{V2-A} against an equal-field Helmholtz reference.
+
+% ============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+
+We have established the exact multipolar degrees-of-freedom structure governing dynamic 3D control in eight-coil Stella Octangula arrays. While centrally symmetric radial arrays (\texttt{V2-B}, \texttt{AH-6}, \texttt{AH-2}) are algebraically locked by $\mathbf{B}(\mathbf{0}) = \alpha_0\mathbf{m}$, the quadrupole-centered coaxial array \texttt{V2-A} unlocks a 4-dimensional dipole- and quadrupole-free subspace ($\mathbf{m}=\mathbf{0}$, $\mathbf{Q}=\mathbf{0}$) enabling octupolarly shielded ($r^{-5}$) 3D FFP steering up to $12.5$--$15.0\text{ mm}$ ($+13.0$ to $+33.0\text{ dB}$ lower leakage at $5R$) and arbitrary 3D circularly polarized rotating fields ($\ValRotEffXY\text{ dB}$ in $XY$ and $\ValRotEffXZ\text{ dB}$ in $XZ/YZ$, $+18.9$ to $+27.7\text{ dB}$ over baselines, growing at $+40\text{ dB/decade}$ with distance). Closed-loop current control (\texttt{Ctrl-I}) with $\pm 1\%$ amplitude and $\le 1.0^\circ$ phase stability preserves $+33.00\text{ dB}$ (DC) / $+31.40\text{ dB}$ (AC FFP) shielding, sub-millimeter FFP accuracy, and $1\%$ axial-ratio fidelity, defining a clear low-EMI operating envelope ($9.75\text{ W}$ DC at $0.5\text{ mT}$) alongside transparent thermal ceilings for high-gradient scaling. Subsequent work will address volumetric FEM verification with distributed capacitance and 8-channel MIMO current-controller synthesis.
+
+\FloatBarrier
+\section*{Data and Code Availability}
+All parametric geometry scripts, electromagnetic solvers, independent zero-shared-code recalculation scripts, SHA-256 manifests, and LaTeX sources are openly archived at \url{https://github.com/jlcostumero/Tetra-Coil-Dynamic-FFP} under CC-BY-4.0.
+
+\section*{Declarations}
+\noindent\textbf{Funding and Conflicts of Interest.} Independent self-funded research with no external funding or competing financial interests. This work is released as an open-access defensive publication under CC-BY-4.0. \\
+\noindent\textbf{Verification and Tooling.} AI-assisted drafting and code-review workflows were audited via deterministic unit tests, independent zero-shared-code recalculation (45/45 pass, $<0.1\%$ discrepancy), and live CrossRef/DataCite metadata synchronization; all reported tables and key macros are generated algorithmically from \texttt{publication/summary\_metrics.json}.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

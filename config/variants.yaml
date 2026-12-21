@@ -1,0 +1,78 @@
+# Variantes y casos paramétricos propios de TC-2026-03 (control dinámico FFP 3D + campos rotantes)
+study_id: "TC-2026-03"
+parent_study: "TC-2026-02"
+frequency_hz: 100000.0            # f_0 = 100 kHz (Régimen 1b y 2; Régimen 1a escala a DC con R_DC)
+target_power_w: 0.6697278267474509  # P_TARGET normalizado (benchmark heredado de TC-2026-02)
+r_cav_m: 0.035                    # R_cav = 35 mm (radio de cavidad de trabajo)
+d_min_m: 0.003                    # d_min = 3 mm exclusión de conductor para métricas de gradiente/cavidad
+
+# 6 topologías SSOT admitidas (T-000 §2.2). Corrientes unitarias de modo principal
+# idénticas a TC-2026-02 t020_completo.py (regresión exacta r_0 = 0).
+variants:
+  - id: "V2-A"
+    role: principal
+    builder: 'build_circular_stella_assembly("V2_solenoide_circular")'
+    n_coils: 8
+    mode_currents: "ones(8) (modo oscuro axial uniforme; centrado cuadrupolar z_polar + 3 z_eq = 0)"
+    dofs: {rank_M_dip: 1, d_m: 7, d_mQ: 4, rank_A0_m0: 3}
+    decay_min: "r^-5 (V_m=0,Q=0) / r^-4 (d_m=7)"
+  - id: "V2-B"
+    role: rival_radial_octomag
+    builder: 'build_circular_stella_assembly("V2_B_solenoide_radial")'
+    n_coils: 8
+    mode_currents: "hedgehog: +1 subred A / -1 subred B"
+    dofs: {rank_M_dip: 3, d_m: 5, d_mQ: 2, rank_A0_m0: 0}
+    lemma1: "B(0) = alpha_0 * m (bloqueo radial; FFP y rotación central imposibles con m=0)"
+  - id: "V0-A"
+    role: ancla_piramidal_legacy
+    builder: 'build_nivel1_coils()[0] (8 pirámides Config. A, retorno coaxial axis)'
+    n_coils: 8
+    mode_currents: "ones(8)"
+    dofs: {rank_M_dip: 1, d_m: 7, d_mQ: 3, rank_A0_m0: 3}
+  - id: "XYZ"
+    role: baseline_helmholtz_3ch
+    builder: 'build_xyz_baseline() (3 bobinas circulares ortogonales)'
+    n_coils: 3
+    mode_currents: "ones(3)"
+    dofs: {rank_M_dip: 3, d_m: 0, d_mQ: 0, rank_A0_m0: 0}
+  - id: "AH-6"
+    role: baseline_gradometro_triaxial
+    builder: 'build_xyz_antihelmholtz_6coils() (3 pares anti-Helmholtz ±X ±Y ±Z)'
+    n_coils: 6
+    mode_currents: "[2, 2, -1, -1, -1, -1] (idéntico a TC-2026-02)"
+    dofs: {rank_M_dip: 3, d_m: 3, d_mQ: 0, rank_A0_m0: 0}
+  - id: "AH-2"
+    role: baseline_uniaxial_Z
+    builder: 'par ±Z exacto de AH-6 (AH_Z_P, AH_Z_N)'
+    n_coils: 2
+    mode_currents: "[2, 2]"
+    dofs: {rank_M_dip: 1, d_m: 1, d_mQ: 0, rank_A0_m0: 0}
+
+# 3 regímenes espectrales explícitos (T-000 §2.1)
+spectral_regimes:
+  - id: "1a_DC"
+    description: "FFP 3D cuasi-estático / DC; corrientes reales I en R^N; selección DC de FFP sin portadora"
+    resistance: R_DC
+  - id: "1b_AC_100kHz"
+    description: "Nulo estacionario de campo AC coherente (0°/180°) a f_0 = 100 kHz; NO equivale a MPI convencional"
+    resistance: R_AC(100 kHz)
+    power: P_TARGET
+  - id: "2_rot_3D"
+    description: "Campos rotantes 3D en cuadratura con fasor complejo exacto Ï = I_c - j I_s a f_0 (y escalado DC 10-100 Hz)"
+    resistance: "R_AC(100 kHz) / R_DC (escalado)"
+    power: P_TARGET
+
+# Metas de escalado físico E1-E3 (T-000 §3.5), reportadas obligatoriamente en T-020
+scale_targets:
+  - id: "E1"
+    label: "Bajo campo / sensor"
+    spec: "B_rot = 0.5 mT o g_min = 50 mT/m (región |B| < 0.5 mT de radio 10 mm)"
+    regimes: ["AC 100 kHz", "DC"]
+  - id: "E2"
+    label: "Trampa / micromanipulación"
+    spec: "B_rot = 5.0 mT o g_min = 0.5 T/m (región |B| < 1 mT de radio 2 mm)"
+    regimes: ["DC / baja frecuencia (R_DC)"]
+  - id: "E3"
+    label: "Techo honesto MPI"
+    spec: "g_min = 1.0 T/m (región |B| < 1 mT de radio 1 mm)"
+    regimes: ["DC (R_DC) vs AC (R_AC)"]

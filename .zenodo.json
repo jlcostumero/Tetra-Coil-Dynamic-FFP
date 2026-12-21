@@ -1,0 +1,21 @@
+{
+  "title": "Dynamic 3D Amplitude and Phase Control for Far-Field Self-Shielded Field-Free Points and Rotating Fields in a Stella Octangula Coil Array",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "description": "Dynamic 3D control of an eight-coil Stella Octangula array (V2-A, coaxial ±Z, quadrupole-centered): steerable field-free points, exact circularly polarized rotating fields, octupolar far-field decay, Pareto frontiers, and Monte Carlo robustness at equal dissipated power (100 kHz).",
+  "creators": [
+    {
+      "name": "Costumero Burgos, José Luis",
+      "orcid": "0009-0009-6913-6954",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "keywords": ["field-free point", "rotating magnetic fields", "self-shielding", "Stella Octangula", "Monte Carlo", "Pareto frontier"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25338225", "relation": "isDerivedFrom", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.25249330", "relation": "isDerivedFrom", "scheme": "doi"}
+  ],
+  "grants": [],
+  "notes": "Fork B del estudio padre TC-2026-02 (DOI 10.5281/zenodo.25338225). Control dinámico 3D de FFP y campos rotantes."
+}

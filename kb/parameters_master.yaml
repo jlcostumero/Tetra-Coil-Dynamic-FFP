@@ -1,0 +1,51 @@
+# parameters_master.yaml — Base de Conocimiento Fisica y Electromagnetica SSOT
+# Toda magnitud incluye unidad, valor base, rango y procedencia verificable.
+
+constants:
+  mu_0:
+    value: 1.25663706212e-6
+    unit: "H/m"
+    source: "CODATA 2018 / SI exacto"
+  rho_copper_20C:
+    value: 1.678e-8
+    unit: "Ohm*m"
+    source: "CRC Handbook of Chemistry and Physics (cobre recocido IACS 100%)"
+  alpha_copper_temp:
+    value: 0.00393
+    unit: "1/K"
+    source: "IEC 60028"
+
+geometry_ssot:
+  dihedral_tetrahedron_deg: 70.52877936550931
+  dihedral_octahedron_deg: 109.47122063449069
+  triangular_vs_circular_perimeter_ratio: 1.2861   # +28.6% longitud conductor para igual area
+  nivel1:
+    lattice_edge_a_m: 0.100
+    coil_base_edge_m: 0.088
+    n_turns: 18
+    subtet_o2_edge_m: 0.050                         # exacto a/2 dentro del octaedro central
+    subtet_o2_coil_base_m: 0.041
+    subtet_o2_n_turns: 10
+  nivel2:
+    lattice_edge_a_m: 0.060
+    coil_base_edge_m: 0.050
+    n_turns: 10
+    n_pyramids: 64                                  # 32 UP (+Z) + 32 DOWN (-Z)
+    n_internal_octahedra: 14                        # 8 centros de estrella + 6 puentes axiales
+
+electrical_operating_regimes:
+  regime_bf:
+    freq_range_hz: [0.0, 1000.0]
+    use_case: "Manipulacion BF, agitacion 3D, calibracion DC/pulsada"
+  regime_ac_resonant:
+    freq_nominal_hz: 100000.0
+    freq_range_hz: [20000.0, 320000.0]
+    wire_radius_ext_m: 0.00095                      # 1.90 mm dia (equiv. AWG 12-13 / haz Litz)
+    wire_radius_o1_m: 0.00085
+    wire_radius_o2_m: 0.00058
+    nominal_current_rms_a: 1.0                      # 1.0 A RMS por bobina externa (P_target = 0.6697 W)
+    source_voltage_peak_v: 12.0
+    load_resistance_passive_ohm: [0.10, 0.25, 1.00] # carga serie adaptada a w0*L_o2 ~ 0.56 Ohm
+  regime_rf_ivm_extension:
+    freq_range_hz: [1.0e6, 50.0e6]
+    note: "Familia 2 (ondas magnetoinductivas / metamaterial RF; excluido para transferencia de potencia)"

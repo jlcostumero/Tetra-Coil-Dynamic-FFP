@@ -1,0 +1,264 @@
+{
+  "manifest_version": "1.0-tc2026-03",
+  "study": "TC-2026-03_control_dinamico_ffp",
+  "generated_at_utc": "2026-12-21T20:58:32Z",
+  "total_files_hashed": 64,
+  "files": {
+    "STUDY.md": {
+      "sha256": "57bc88dd115294e8c3814027ca701c226c9070fd8c1f05b601d7cb1527da5879",
+      "size_bytes": 5187
+    },
+    "audit/qa_tc03.py": {
+      "sha256": "c9851cfa60c91f683b673ec2460052685948836bd282f601dcb04478654d8698",
+      "size_bytes": 10596
+    },
+    "audit/recalculo_independiente_tc03.py": {
+      "sha256": "acadd3ca55a59b4420ab7ef6c4a2f7971c3de9a93547b6d8e76325fdfc9aed5d",
+      "size_bytes": 29452
+    },
+    "bitacora.md": {
+      "sha256": "d81bb573c80806e287995743670e75ae52e95a6856b6f2353ada13ed9e0cf2e1",
+      "size_bytes": 9830
+    },
+    "config/variants.yaml": {
+      "sha256": "a94746394c7ea2a8ed69838d7a30923f75f1486190cd3fcc2df060a807567086",
+      "size_bytes": 3531
+    },
+    "docs/T-000_prerregistro.md": {
+      "sha256": "f50cac0b3dd5d01d6633db47c1d32466b36ae0afda9809850e75434bb40a4944",
+      "size_bytes": 32043
+    },
+    "estado.md": {
+      "sha256": "cc7555d4878552406d57e15f16b2bfe385f713226be859342ceb667aad5c3e0e",
+      "size_bytes": 2661
+    },
+    "inbox.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size_bytes": 3
+    },
+    "kb/sources_and_references.yaml": {
+      "sha256": "5b2ab5c4197fa04c4bd34a1054fb0c4deb320f2e2a29c498f2bf16686121ae98",
+      "size_bytes": 10353
+    },
+    "publication/.zenodo.json": {
+      "sha256": "bd5f3d3f520772e5315d479d9b4a5454c1a266cbe60a054dd79a0f1fe400fc0f",
+      "size_bytes": 1209
+    },
+    "publication/CITATION.cff": {
+      "sha256": "eae882a7100501b68815ce05ebf412e18cab28cd18394100ced8842ae1d93ae4",
+      "size_bytes": 1544
+    },
+    "publication/README.md": {
+      "sha256": "16ece5ccc8291ac2415f374eb182743f1df366418924067f79b0d5349a0d47ca",
+      "size_bytes": 2862
+    },
+    "publication/build_release.py": {
+      "sha256": "7e54ca5cbc71c15c3bfb183b364eb9fce8ccf152a022e17b825c431cb834857c",
+      "size_bytes": 6245
+    },
+    "publication/figures/fig1_blueprints_va.png": {
+      "sha256": "597779d2917563de07cd5feac889b85397df6e72f67b5846b68fce1a6e4e9985",
+      "size_bytes": 356861
+    },
+    "publication/figures/fig1_blueprints_vb.png": {
+      "sha256": "03966fa936f0642957944a6e598fe96b812dad17221fa697062c378994e609dd",
+      "size_bytes": 865134
+    },
+    "publication/figures/fig2_ffp_3d_steering.png": {
+      "sha256": "b8ef1b87dd46c3407ece0d37396ff73830b40bff58bde527e8c323cadc56fcb6",
+      "size_bytes": 688211
+    },
+    "publication/figures/fig3_rotating_fields_3d.png": {
+      "sha256": "ec2c9891ee26692833b77773f3bb11e2798b5825fb535037f2c572c1c6a7c597",
+      "size_bytes": 279966
+    },
+    "publication/figures/fig4_pareto_frontiers.png": {
+      "sha256": "2de7cfd33dfd3ab99662b10d0705008817416e41c58c047c7df6cda6e7c7ae61",
+      "size_bytes": 200338
+    },
+    "publication/figures/fig5_monte_carlo_phase.png": {
+      "sha256": "d51ee498420a553dba1277c10000451ebc52ca11689d5ecbf29d43d4345574a3",
+      "size_bytes": 250076
+    },
+    "publication/metrics_macros.tex": {
+      "sha256": "73f52aa8caa050bbd65c2813a301d3effb7ee6f729bb5868fb4e80cb46986743",
+      "size_bytes": 419
+    },
+    "publication/paper_tc202603.blg": {
+      "sha256": "1236eca0ce07b27d697ddaa8dab4137cf81b65ce09a6797aa080fbb263cd32e6",
+      "size_bytes": 201
+    },
+    "publication/paper_tc202603.log": {
+      "sha256": "32c89f4731c58427fbd8103e8eb351c851811ec89e2fbd6e411cca7cc3e4b420",
+      "size_bytes": 27123
+    },
+    "publication/paper_tc202603.pdf": {
+      "sha256": "be68ac85fef4601183438fc23d57f45211b23f2aaf7e92439892f6a88dcde2ff",
+      "size_bytes": 2581806
+    },
+    "publication/paper_tc202603.tex": {
+      "sha256": "2fc1feea57765fbb1dfd805ccd463935cb4f4e13e205beb2f81843f9855e1a68",
+      "size_bytes": 48813
+    },
+    "publication/paper_template.tex": {
+      "sha256": "d37d0de8a3033e0c16b9efbe31d3aa4e837ed2122f550d3e98dfb99418c27965",
+      "size_bytes": 5529
+    },
+    "publication/references.bib": {
+      "sha256": "50cc4e7ed395781a2c787c0e08c830210ee41b9ae9a8b86b2aa5f31539228e1c",
+      "size_bytes": 7031
+    },
+    "publication/resumen_ejecutivo_es.md": {
+      "sha256": "db503198103cea39203ce315b4d97ba167d6b9957f973cebc60c2866c85e9266",
+      "size_bytes": 3372
+    },
+    "publication/summary_metrics.json": {
+      "sha256": "5acba3738ef997f2cca10e0ab82148124dcaf9f8448d676fd463ad2bab99f5bf",
+      "size_bytes": 146462
+    },
+    "publication/tables/tab_dof.tex": {
+      "sha256": "750b3b6608ca865a5e7983e27a3e2df28aec77b6869a33cf2d3a916e0d95f97d",
+      "size_bytes": 208
+    },
+    "publication/tables/tab_ffp_r15.tex": {
+      "sha256": "827718a1fbf8b214a3d4afcd2673c0aaba5685caa0b4fb51c211087f9bb1cb74",
+      "size_bytes": 298
+    },
+    "publication/tables/tab_mc_ctrlI.tex": {
+      "sha256": "efced70314f13cf079ba5c78dc2537e05139df635996b81aac0749ee8f3cf967",
+      "size_bytes": 311
+    },
+    "publication/tables/tab_rot3d.tex": {
+      "sha256": "43197bd24898199ed3fbb0b468e273159121dd2fe71e23aa85ba16481138ca10",
+      "size_bytes": 811
+    },
+    "publication/tables/tab_scaling_e1_e3.tex": {
+      "sha256": "1cef275f780aca41d9d10e13dd45fc23b6f92afad1958e95806c78fcb8d2a20d",
+      "size_bytes": 560
+    },
+    "salidas/fig_piloto_blueprints_va.png": {
+      "sha256": "77f3e795faa2db823cb246171ef0e5f16b063c6152df40277bb9e7069ff85a27",
+      "size_bytes": 199971
+    },
+    "salidas/fig_piloto_blueprints_vb.png": {
+      "sha256": "99b25a0d89f3c0ba9bb5a86eccc47aa0c284b2f63c61b38eb00e37a6cfcf75af",
+      "size_bytes": 462165
+    },
+    "salidas/fig_piloto_ffp_ejes.png": {
+      "sha256": "83c71a80a451ce378e66e4084bb4231c37b14cae3e173e070630415f2c629d38",
+      "size_bytes": 88274
+    },
+    "salidas/fig_piloto_rot_3d.png": {
+      "sha256": "3da050796580983a3143539d4207159c26d56297ca6c1e022bc8268a6b1747f0",
+      "size_bytes": 47454
+    },
+    "salidas/piloto_metrics.json": {
+      "sha256": "7184acd162a6ee0d742a6a9b945c9da3e90021277d2b34ab2d796dc45b5d07fc",
+      "size_bytes": 13888
+    },
+    "scripts/piloto_dinamico_ffp.py": {
+      "sha256": "706f9714259671a3c4f09a976cce52f003fc8c42723b31ebcf10f4076ae4b33b",
+      "size_bytes": 31230
+    },
+    "scripts/sync_bib_crossref_tc03.py": {
+      "sha256": "423df85a310b0ee6c2a84b322de622f769ff8d2a130312b6b6dd1e69c43b30f2",
+      "size_bytes": 12515
+    },
+    "scripts/t020_sim_completa.py": {
+      "sha256": "de30223d0f7ce2314aabb44e7078614ba77bd58afce0f9bcb1d8164b48d44c07",
+      "size_bytes": 56959
+    },
+    "tareas/ORDER_001_t010_t015_biblio_y_piloto.md": {
+      "sha256": "71a3515b8f07e24e7da6ae14ee5534a7c8977b70512943eae96283a8a4ddee09",
+      "size_bytes": 9182
+    },
+    "tareas/ORDER_002_t020_sim_completa_y_mc.md": {
+      "sha256": "983ff23431133b6ef1ac86fa0583f964ba38d2e8af1e496038e97958f5800afa",
+      "size_bytes": 10918
+    },
+    "tareas/ORDER_002b_fix_t020_audit.md": {
+      "sha256": "4f504f22e024fb6640ff4203ef4e2cec4bff79fe4a94d69da910cd619839e641",
+      "size_bytes": 7107
+    },
+    "tareas/ORDER_003_t030_qa_y_recalculo.md": {
+      "sha256": "267469071d8e193cbe1e4917f118deba52a061eab523d98787338a0d57945c65",
+      "size_bytes": 8765
+    },
+    "tareas/ORDER_004_t199_compile_y_release.md": {
+      "sha256": "3824aeea430a3fc7670ab73751b8532c3acc1e7ab8d2cab0d00b9eb3890d04ea",
+      "size_bytes": 5830
+    },
+    "tareas/ORDER_005_fix_cold_review.md": {
+      "sha256": "fbe69e65ab67d8701fca87852b86b3b8958ede9449e4eaaff058f0d34d1758dc",
+      "size_bytes": 7185
+    },
+    "tareas/ORDER_006_t199_recompile_final.md": {
+      "sha256": "9d74a9be854e4a353c1ed63afcf1e3b735cf7400e15f2cd5e4dd1f56fa6698be",
+      "size_bytes": 2463
+    },
+    "tareas/ORDER_007_t199_final_polish_compile.md": {
+      "sha256": "e54c42389fc0f03101fd695808a220c0cbdac4757de57253c982986ed8c95c1b",
+      "size_bytes": 2428
+    },
+    "tareas/ORDER_008_t199_final_4fixes_y_push_main.md": {
+      "sha256": "09f8af8fc7f6e8d46d4feaf0a5c393334952184dc2cf41ee67085564f48e8fbe",
+      "size_bytes": 2469
+    },
+    "tareas/REPORT_001_t010_t015_biblio_y_piloto.md": {
+      "sha256": "40f84097ca492db27daec551fe6caea72e86dfcd2e6ac5c02179dc1516c0c587",
+      "size_bytes": 3300
+    },
+    "tareas/REPORT_002_t020_sim_completa_y_mc.md": {
+      "sha256": "12055512d5644f7a11c948a487df4c8b0b42f7e53915b6450e07d8d39098565b",
+      "size_bytes": 2956
+    },
+    "tareas/REPORT_002b_fix_t020_audit.md": {
+      "sha256": "430386b7ea17c1631bc5890677f93e9ea8bdc10129ffd6cc66f65710429036bf",
+      "size_bytes": 2885
+    },
+    "tareas/REPORT_003_t030_qa_y_recalculo.md": {
+      "sha256": "fbbf4785460088409f386745cb4573a6afbe9b2184d7dca33da528757aac651f",
+      "size_bytes": 3914
+    },
+    "tareas/REPORT_004_t199_compile_y_release.md": {
+      "sha256": "a95b59c711644ce2c1340bcdaa56a593fd6c140c08bff94ece6061e0c5e74c0b",
+      "size_bytes": 3429
+    },
+    "tareas/REPORT_005_fix_cold_review.md": {
+      "sha256": "d34df7d46eb02bdba279ac0b7b469bff5e79431960e09b99a35113f6b57272c5",
+      "size_bytes": 2717
+    },
+    "tareas/REPORT_006_t199_recompile_final.md": {
+      "sha256": "f359cc807a2634b82231ea4734a6cd31d4ddc1c88b09c31cc911fedcc549301f",
+      "size_bytes": 1631
+    },
+    "tareas/REPORT_007_t199_compile_y_github_fase1.md": {
+      "sha256": "2c90a9a9b188d9f768c348e64bf53c95169778b1a6d6b39f13e0b3bc7be4b470",
+      "size_bytes": 1283
+    },
+    "tareas/T-000.md": {
+      "sha256": "0ce4b7e71f987980196c3c947fa6355e43934d9011b3ca87770f84312fcc6231",
+      "size_bytes": 760
+    },
+    "tareas/T-010.md": {
+      "sha256": "ff6adfc09f589c3d5ef815771a697d89222675f51ebab9d1b74aa526adf5c7a5",
+      "size_bytes": 875
+    },
+    "tareas/T-015.md": {
+      "sha256": "1074a1fc10edccf5defa040d2d0d9c7cb3089f6fa349e244b18f27daf7a42f01",
+      "size_bytes": 1036
+    },
+    "tareas/T-020.md": {
+      "sha256": "f998623285eb17e692cbca500f6de5a65fcf02ecc334c6d289512599449c0bde",
+      "size_bytes": 1037
+    },
+    "tareas/T-030.md": {
+      "sha256": "f8cf1e6c265df2ab807d43a6444efa42c2bfe36efb3f2661a710c8aa1f52ed44",
+      "size_bytes": 911
+    },
+    "tareas/T-199.md": {
+      "sha256": "9b593bfb9683fc2864bcc91216a4e8b5afdc13ea7105215d7bd72ae24d23601f",
+      "size_bytes": 1537
+    }
+  }
+}

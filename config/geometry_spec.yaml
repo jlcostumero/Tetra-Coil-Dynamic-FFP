@@ -1,0 +1,48 @@
+# geometry_spec.yaml — Single Source of Truth (SSOT)
+# Todas las dimensiones en metros (Blender visualiza en milimetros).
+
+project:
+  name: "Tetra-Coil-Research"
+  primary_architecture: "Stella Octangula Piramidal Abierta (Nivel 1 = 8, Nivel 2 = 64)"
+  version: "1.0.0"
+
+units:
+  length: "m"
+  dihedral_tetrahedron_deg: 70.52877936550931
+  dihedral_octahedron_deg: 109.47122063449069
+
+# Nivel 1: 1 Stella Octangula = 8 bobinas piramidales (4 TET_A + 4 TET_B) + 1 octaedro central
+nivel1_stella8:
+  lattice_edge_a: 0.100            # 100.0 mm arista de la celda unitaria (octaedro central y tetraedros)
+  coil_base_edge: 0.088            # 88.0 mm base de cada bobina piramidal (holgura limpia dentro de cara 100 mm)
+  height_fraction: 0.86            # truncado al 86% de H_tet para boquilla abierta en la punta
+  corner_fillet_base: 0.0030       # 3.0 mm redondeo de las 3 aristas laterales en la base
+  n_turns: 18                      # vueltas helicoidales continuas visibles y simulables
+  wire_radius: 0.00095             # 0.95 mm radio de conductor visual (1.9 mm dia; AWG 14-18 / haz Litz equiv.)
+  rib_radius: 0.0016               # 1.6 mm radio de las 3 costillas esqueleticas abiertas en aristas
+  octahedron_coil:
+    enabled_by_default: false      # toggleable: O-0 hueco vs O-1 bobina octaedrica horizontal
+    n_turns: 14                    # sincronizado exactamente con core/geometry_core.py
+    scale_in_void: 0.72            # escala segura dentro del octaedro central (holgura 10.58 mm)
+    wire_radius: 0.00085
+  o2_inner_subtets:
+    count: 8                       # 4 UP + 4 DOWN de arista a/2 = 50 mm dentro del octaedro central
+    lattice_edge_a: 0.050
+    coil_base_edge: 0.041
+    n_turns: 10
+    wire_radius: 0.00058           # holgura minima 1.39 mm (cero colisiones)
+
+# Nivel 2: Matriz de 64 Tetraedros (32 TET_A + 32 TET_B = 8 Stella Octangula Nivel 1) + 14 vacios octaedricos internos
+nivel2_matriz64:
+  lattice_edge_a: 0.060            # 60.0 mm arista de celda unitaria
+  coil_base_edge: 0.050            # 50.0 mm base de cada micro-piramide (holgura 1.63 mm)
+  height_fraction: 0.84
+  corner_fillet_base: 0.0018
+  n_turns: 10                      # 10 vueltas continuas por piramide (640 vueltas totales)
+  wire_radius: 0.00062
+  rib_radius: 0.00095
+  octahedron_coils:
+    count_internal: 14             # 8 centros de Stella + 6 puentes axiales
+    n_turns: 8                     # sincronizado exactamente con core/geometry_core.py
+    scale_in_void: 0.68            # holgura 7.26 mm
+    wire_radius: 0.00058

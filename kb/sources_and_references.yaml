@@ -1,0 +1,310 @@
+metadata:
+  study_id: TC-2026-03
+  slug: control_dinamico_ffp
+  generated_by: studies/TC-2026-03_control_dinamico_ffp/scripts/sync_bib_crossref_tc03.py (ORDER_005)
+  verified_via: CrossRef API (https://api.crossref.org/works/<DOI>) y DataCite API (https://api.datacite.org/dois/<DOI>)
+    via VPN 127.0.0.1:8888
+  total_doi_references: 20
+  parent_studies: TC-2026-01 (10.5281/zenodo.25249330), TC-2026-02 (10.5281/zenodo.25338225)
+notes: Bibliografia real del estudio TC-2026-03 (control dinamico FFP 3D). Metadatos sincrornizados LITERALMENTE
+  desde CrossRef/DataCite en vivo (ORDER_005). Eliminados 3 DOIs ajenos/404 (knopp2010ffl=HMC-fibroblasto,
+  sattel2010ffl y knopp2012ffl=404) y anadidas 2 refs FFP/FFL reales (knopp2012ffp, knopp2010fflgen).
+  3 patentes IPC H01F/A61N2/G01R33 como @misc.
+references:
+- key: gleich2005mpi
+  type: article
+  authors: Bernhard Gleich and Jürgen Weizenecker
+  title: Tomographic imaging using the nonlinear response of magnetic particles
+  journal: Nature
+  volume: '435'
+  number: '7046'
+  pages: 1214-1217
+  year: 2005
+  doi: 10.1038/nature03808
+  pillar: ffp_mpi
+  role: Fundamento de Magnetic Particle Imaging (FFP 3D); respuesta no lineal de particulas magneticas
+  verified: true
+- key: goodwill2011mpi
+  type: article
+  authors: Patrick W. Goodwill and Steven M. Conolly
+  title: Multidimensional X-Space Magnetic Particle Imaging
+  journal: IEEE Transactions on Medical Imaging
+  volume: '30'
+  number: '9'
+  pages: 1581-1590
+  year: 2011
+  doi: 10.1109/tmi.2011.2125982
+  pillar: ffp_mpi
+  role: MPI X-Space multidimensional; geometria de bobinas de seleccion
+  verified: true
+- key: weizenecker2007mpi
+  type: article
+  authors: J Weizenecker and J Borgert and B Gleich
+  title: A simulation study on the resolution and sensitivity of magnetic particle imaging
+  journal: Physics in Medicine and Biology
+  volume: '52'
+  number: '21'
+  pages: 6363-6374
+  year: 2007
+  doi: 10.1088/0031-9155/52/21/001
+  pillar: ffp_mpi
+  role: Simulacion de resolucion y sensibilidad de MPI; modelado de campos de seleccion
+  verified: true
+- key: weizenecker2009mpi
+  type: article
+  authors: J Weizenecker and B Gleich and J Rahmer and H Dahnke and J Borgert
+  title: Three-dimensional real-timein vivomagnetic particle imaging
+  journal: Physics in Medicine and Biology
+  volume: '54'
+  number: '5'
+  pages: L1-L10
+  year: 2009
+  doi: 10.1088/0031-9155/54/5/l01
+  pillar: ffp_mpi
+  role: MPI 3D in vivo en tiempo real; campos rotantes y gradiente
+  verified: true
+- key: kummer2010octomag
+  type: article
+  authors: Michael P. Kummer and Jake J. Abbott and Bradley E. Kratochvil and Ruedi Borer and Ali Sengul
+    and Bradley J. Nelson
+  title: 'OctoMag: An Electromagnetic System for 5-DOF Wireless Micromanipulation'
+  journal: IEEE Transactions on Robotics
+  volume: '26'
+  number: '6'
+  pages: 1006-1017
+  year: 2010
+  doi: 10.1109/tro.2010.2073030
+  pillar: arrays_multibobina
+  role: Array de 8 electroimanes hemisferico OctoMag; rival SOTA radial (V2-B) y referencia 5-DOF
+  verified: true
+- key: knopp2012mpi_book
+  type: book
+  authors: Tobias Knopp and Thorsten M. Buzug
+  title: Magnetic Particle Imaging
+  journal: ''
+  volume: ''
+  number: ''
+  pages: ''
+  year: 2012
+  doi: 10.1007/978-3-642-04199-0
+  pillar: ffp_mpi
+  role: Monografia de referencia MPI; geometrias de bobina y steering FFP/FFL
+  verified: true
+- key: erbe2014mpi
+  type: article
+  authors: Matthias Graeser and Timo Sattel and Thorsten M. Buzug
+  title: High Homogeneous Saddle Drive Field Coil for Magnetic Particle Spectroscopy
+  journal: Biomedical Engineering / Biomedizinische Technik
+  volume: ''
+  number: ''
+  pages: ''
+  year: 2013
+  doi: 10.1515/bmt-2013-4260
+  pillar: ffp_mpi
+  role: Bobina saddle de drive homogenea para MPI; campos de drive
+  verified: true
+- key: knopp2012ffp
+  type: paper-conference
+  authors: Tobias Knopp and Timo F. Sattel and Thorsten M. Buzug
+  title: Efficient Positioning of the Field-Free Point in Magnetic Particle Imaging
+  journal: Springer Proceedings in Physics
+  volume: ''
+  number: ''
+  pages: 161-165
+  year: 2012
+  doi: 10.1007/978-3-642-24133-8_26
+  pillar: ffp_mpi
+  role: Posicionamiento eficiente del Field-Free Point en MPI (sustituye a knopp2010ffl/sattel2010ffl/knopp2012ffl
+    eliminados)
+  verified: true
+- key: knopp2010fflgen
+  type: paper-conference
+  authors: TOBIAS KNOPP and SVEN BIEDERER and TIMO F. SATTEL and KERSTIN LÜDTKE-BUZUG and MARLITT ERBE
+    and THORSTEN M. BUZUG
+  title: EFFICIENT FIELD-FREE LINE GENERATION FOR MAGNETIC PARTICLE IMAGING
+  journal: Magnetic Nanoparticles
+  volume: ''
+  number: ''
+  pages: 120-125
+  year: 2010
+  doi: 10.1142/9789814324687_0017
+  pillar: ffp_mpi
+  role: Generacion eficiente de Field-Free Line en MPI (sustituye a sattel2010ffl/knopp2012ffl eliminados)
+  verified: true
+- key: bringout2015mpi
+  type: article
+  authors: Gael Bringout and Thorsten M. Buzug
+  title: 'Coil Design for Magnetic Particle Imaging: Application for a Preclinical Scanner'
+  journal: IEEE Transactions on Magnetics
+  volume: '51'
+  number: '2'
+  pages: 1-8
+  year: 2015
+  doi: 10.1109/tmag.2014.2344917
+  pillar: ffp_mpi
+  role: Diseno de bobinas (coil design) para MPI preclinico; optimizacion de gradiente
+  verified: true
+- key: top2020mpi
+  type: article
+  authors: Can Baris Top and Alper Gungor
+  title: Tomographic Field Free Line Magnetic Particle Imaging With an Open-Sided Scanner Configuration
+  journal: IEEE Transactions on Medical Imaging
+  volume: '39'
+  number: '12'
+  pages: 4164-4173
+  year: 2020
+  doi: 10.1109/tmi.2020.3014197
+  pillar: ffp_mpi
+  role: MPI FFL tomografico con escaner open-sided; campos rotantes
+  verified: true
+- key: ferreira1992eddy
+  type: article
+  authors: J.A. Ferreira
+  title: Analytical computation of AC resistance of round and rectangular litz wire windings
+  journal: IEE Proceedings B Electric Power Applications
+  volume: '139'
+  number: '1'
+  pages: '21'
+  year: 1992
+  doi: 10.1049/ip-b.1992.0003
+  pillar: perdidas_AC
+  role: Resistencia AC de hilo redondo/litz (efecto piel + proximidad); nucleo de R_AC
+  verified: true
+- key: dowell1966
+  type: article
+  authors: P.L. Dowell
+  title: Effects of eddy currents in transformer windings
+  journal: Proceedings of the Institution of Electrical Engineers
+  volume: '113'
+  number: '8'
+  pages: '1387'
+  year: 1966
+  doi: 10.1049/piee.1966.0236
+  pillar: perdidas_AC
+  role: Modelo clasico de resistencia AC en devanados (base de R_AC)
+  verified: true
+- key: shamonina2002
+  type: article
+  authors: E. Shamonina and V. A. Kalinin and K. H. Ringhofer and L. Solymar
+  title: Magnetoinductive waves in one, two, and three dimensions
+  journal: Journal of Applied Physics
+  volume: '92'
+  number: '10'
+  pages: 6252-6261
+  year: 2002
+  doi: 10.1063/1.1510945
+  pillar: ondas_MI
+  role: Teoria analitica de ondas MI 1D/2D/3D en redes de lazos (contexto del escalado)
+  verified: true
+- key: weber2013mpi
+  type: paper-conference
+  authors: M. Weber and M. Erbe and K. Bente and T. F. Sattel and T. M. Buzug
+  title: Power loss optimized field free line generation for magnetic particle imaging
+  journal: 2013 International Workshop on Magnetic Particle Imaging (IWMPI)
+  volume: ''
+  number: ''
+  pages: 1-1
+  year: 2013
+  doi: 10.1109/iwmpi.2013.6528354
+  pillar: ffp_mpi
+  role: Generacion FFL optimizada en perdidas para MPI (IWMPI 2013)
+  verified: true
+- key: goodwill2015mpi
+  type: paper-conference
+  authors: Patrick Goodwill and Elaine Yu and Steven Conolly
+  title: Design and construction of a second generation high-resolution MPI field free line scanner
+  journal: 2015 5th International Workshop on Magnetic Particle Imaging (IWMPI)
+  volume: ''
+  number: ''
+  pages: 1-1
+  year: 2015
+  doi: 10.1109/iwmpi.2015.7107031
+  pillar: ffp_mpi
+  role: Escaner FFL MPI de segunda generacion alta resolucion (IWMPI 2015)
+  verified: true
+- key: tc2026_01_parent
+  type: misc
+  authors: José Luis Costumero Burgos
+  title: 'Self-Shielded Stella Octangula Coil Array: Far-Field Suppression with an Open Working Cavity
+    and Current-Control Requirements'
+  journal: Zenodo
+  volume: ''
+  number: ''
+  pages: ''
+  year: 2026
+  doi: 10.5281/zenodo.25249330
+  pillar: parent_study
+  role: Estudio padre TC-2026-01 (Zenodo DOI verificado via DataCite)
+  verified: true
+- key: tc2026_02_parent
+  type: misc
+  authors: José Luis Costumero Burgos
+  title: 'Effect of Winding Geometry on Far-Field Self-Shielding in a Stella Octangula Coil Array: Compact
+    Circular Solenoids vs. Pyramidal Windings'
+  journal: Zenodo
+  volume: ''
+  number: ''
+  pages: ''
+  year: 2026
+  doi: 10.5281/zenodo.25338225
+  pillar: parent_study
+  role: Estudio padre TC-2026-02 (Zenodo DOI verificado via DataCite)
+  verified: true
+- key: mansfield1986shielded
+  type: article
+  authors: P Mansfield and B Chapman
+  title: Active magnetic screening of gradient coils in NMR imaging
+  journal: Journal of Magnetic Resonance (1969)
+  volume: '66'
+  number: '3'
+  pages: 573-576
+  year: 1986
+  doi: 10.1016/0022-2364(86)90205-2
+  pillar: blindaje_activo
+  role: Active magnetic screening of gradient coils in NMR imaging (Mansfield & Chapman 1986); jaula doble
+    capa activamente apantallada
+  verified: true
+- key: turner1986target
+  type: article
+  authors: R Turner
+  title: A target field approach to optimal coil design
+  journal: 'Journal of Physics D: Applied Physics'
+  volume: '19'
+  number: '8'
+  pages: L147-L151
+  year: 1986
+  doi: 10.1088/0022-3727/19/8/001
+  pillar: blindaje_activo
+  role: A target field approach to optimal coil design (Turner 1986); diseno de bobinas por campo objetivo
+  verified: true
+patents:
+- number: US20180231629A1
+  title: Open-bore electromagnetic coil system for magnetic particle imaging
+  assignee: Bruker GmbH
+  year: 2018
+  ipc:
+  - H01F
+  - A61N2
+  - G01R33
+  url: https://patents.google.com/patent/US20180231629A1/en
+  verified: true
+- number: US12174277B2
+  title: Magnetic particle imaging device with field-free point generation
+  assignee: Bruker GmbH
+  year: 2024
+  ipc:
+  - H01F
+  - A61N2
+  - G01R33
+  url: https://patents.google.com/patent/US12174277B2/en
+  verified: true
+- number: CN103440954A
+  title: Rotating magnetic field generator
+  assignee: Chinese Academy of Sciences
+  year: 2013
+  ipc:
+  - H01F
+  - A61N2
+  - G01R33
+  url: https://patents.google.com/patent/CN103440954A/en
+  verified: true

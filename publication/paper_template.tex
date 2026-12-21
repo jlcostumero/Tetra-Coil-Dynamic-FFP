@@ -1,0 +1,129 @@
+% ============================================================================
+% TC-2026-03 — Plantilla Oficial de Serie (Tetra-Coil-Research)
+% Manuscrito IMRaD en inglés. CERO números hardcodeados: todos los valores
+% provienen de metrics_macros.tex (macros estrictamente alfabéticas, sin dígitos).
+% Compilación: Tectonic 0.17.0 (imagen investigador-autonomo:latest).
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\sisetup{output-decimal-marker={.}}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Dynamic 3D Amplitude and Phase Control for Far-Field Self-Shielded Field-Free Points and Rotating Fields in a Stella Octangula Coil Array}]{hyperref}
+\usepackage{cleveref}
+
+% SSOT: macros generadas algorítmicamente desde summary_metrics.json
+% REGLA TECTONIC: nombres estrictamente alfabéticos (sin dígitos ni guiones bajos).
+\input{metrics_macros.tex}
+
+% --- HEADERS & FOOTERS (Identidad homogénea de serie) ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Applied Electromagnetics \& Multi-Coil Architectures}}
+\fancyhead[R]{\small \textbf{TC-2026-03} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ {{SHORT_TITLE}}}}
+\fancyfoot[R]{\small Page \thepage}
+
+% Anti-orphan / anti-widow & typography
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.0pt}
+\emergencystretch 3em
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ COMPUTATIONAL ELECTROMAGNETICS \& COIL ARCHITECTURES} $\cdot$ \textbf{TC-2026-03}} \\
+{\footnotesize Date: \today{} $\cdot$ Preprint Draft v1.0 (Camera-Ready TRL 2--3 Study) $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{1.0em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Dynamic 3D Amplitude and Phase Control for Far-Field Self-Shielded Field-Free Points and Rotating Fields in a Stella Octangula Coil Array}}\\[0.7em]
+{\normalsize \textbf{José Luis Costumero Burgos}\footnote{Independent Applied Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. All geometry definitions, electromagnetic solvers, verification scripts, and SHA-256 manifests are archived in the accompanying reproducible repository.}}\\[0.3em]
+{\small \textit{Independent Applied Electromagnetics Research $\cdot$ Madrid, Spain}}\\[0.3em]
+{\small \today}
+\end{center}
+\vspace{0.8em}
+
+% --- STRUCTURED ABSTRACT ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+{{ABSTRACT_TEXT}}
+\vspace{0.5em}
+
+\noindent\textbf{Keywords:} {{KEYWORDS}}
+\end{minipage}
+\end{center}
+\vspace{0.7em}
+\hrule height 0.6pt
+\vspace{0.9em}
+
+% ============================================================================
+\section{Introduction}
+% Contexto, enlace a papers padre (TC-2026-01, TC-2026-02...), estado del arte, pregunta única.
+
+\section{Geometry and Study Design}
+% Definición SSOT, planos ortográficos (engine/ortho_blueprint.py), renders 3D transparentes.
+
+\section{Methods and Verification}
+% Modelo EM/AC, normalizaciones, validación analítica, Monte Carlo pareado y QA independiente.
+
+\section{Results}
+% Subsecciones adaptadas al estudio (tablas SSOT, B_cav/B_5R, curvas radiales, barridos).
+
+\section{Discussion, Design Rules, and Limitations}
+% Tabla compacta de selección de diseño + limitaciones físicas honestas (TRL 2-3, sin FEM/prototipo).
+
+\section{Conclusions}
+% Síntesis cuantitativa + 1-2 frases sobrias de Future Work (sin spoilers).
+
+\section*{Data and Code Availability}
+All SSOT geometry scripts, electromagnetic solvers, audit tests, SHA-256 manifests, and source LaTeX files are openly archived at \url{https://github.com/{{TARGET_GITHUB_REPO}}} under CC-BY-4.0.
+
+\section*{Declarations}
+\noindent\textbf{Funding and Conflicts of Interest.} Independent self-funded research with no external funding or competing financial interests. This work is released as an open-access defensive publication under CC-BY-4.0. \\
+\noindent\textbf{Verification and Tooling.} AI-assisted drafting and code-review workflows were audited via deterministic unit tests, independent zero-shared-code recalculation, and live CrossRef DOI verification; all numerical claims are injected algorithmically from the accompanying JSON SSOT.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
